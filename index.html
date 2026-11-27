@@ -6572,16 +6572,30 @@ function gen(){const ls=[...sel].sort((a,b)=>a-b),plans=shuf([['u','a'],['u','h'
   const ess=plans[i].map(lv=>{let c=ESS.filter(e=>e.l===n&&e.lv===lv&&!ue.has(e));if(!c.length)c=ESS.filter(e=>e.l===n&&e.lv===lv);const e=shuf(c)[0];ue.add(e);return e;});
   return {n,obj,ess};});
  X={qs,ans:{},chk:{},txt:{},done:false};draw();}
+
+const STOP=new Set('مع من في على الي ان او ثم هو هي هذا هذه التي الذي ما لا لان عند عن كل ذكر تعريف تفسير التفسير اختيار صحيح صحيحه صحيحان مناسب مثال نوعان نوع النوع دليل دليلان اول الاول ثان الثاني الثالث بدقه وصف الحكم توقع تصميم سليم المعادله الصحيحه الاخري الاخرين الاولي الثانيه ثانيه اقتراح'.split(' '));
+const nrm=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9₂₃]+/g,' ').trim().split(/\s+/).filter(Boolean);
+const stem=w=>{w=w.replace(/^(وال|بال|لل|ال)/,'').replace(/^[وبلكف](?=.{3,})/,'').replace(/^[اوي ت](?=.{3,})/,'').replace(/(ات|ون|ين|ها|ان|ه|ي|ا)$/,'');return w.slice(0,3);};
+function kws(t){return nrm(t).filter(w=>w.length>=3&&!STOP.has(w)&&!STOP.has(w.replace(/^ال/,''))).map(w=>({raw:w,st:stem(w)})).filter(x=>x.st.length>=2);}
+function judge(txt,mark,ans){let kw=kws(mark);const ms=new Set(kw.map(x=>x.st));
+ const cl=String(ans||'').split(/[؛.،:\n]|\sو(?=\S{3,}\s)/).map(c=>kws(c)).filter(c=>c.length>=2);let best=null,bo=0;
+ cl.forEach(c=>{const o=c.filter(x=>ms.has(x.st)).length;if(o>bo){bo=o;best=c;}});
+ if(best)kw=best;
+ const have=new Set(nrm(txt).map(stem));if(!have.size)return {s:'e'};const all=kws(ans);if(all.length>=3&&all.filter(x=>have.has(x.st)).length/all.length>=0.8)return {s:'y'};const Lt=t=>String(t).replace(/₂/g,'2').replace(/₃/g,'3').replace(/[^A-Za-z0-9]/g,'').toLowerCase();if(all.length<3&&Lt(ans).length>=4&&Lt(txt).includes(Lt(ans)))return {s:'y'};if(!kw.length)return {s:'u'};
+ const miss=kw.filter(x=>!have.has(x.st)),f=1-miss.length/kw.length;
+ return {s:f>=0.5?'y':f>=0.3?'p':'n',miss:miss.map(x=>x.raw)};}
+function bdg(key){const r=X.sg&&X.sg[key];if(!r||r.s==='u'||r.s==='e')return r&&r.s==='u'?' <small style="color:var(--ink-soft)">(🤖 لا أستطيع الحكم آليًا — راجع بنفسك)</small>':'';
+ return r.s==='y'?' <small style="color:#1a7a4a;font-weight:800">🤖 مقترح: محققة</small>':r.s==='p'?' <small style="color:#B87400;font-weight:800">🤖 جزئية — تحقق منها</small>':' <small style="color:#B33">🤖 لم أجد: '+esc(r.miss.slice(0,3).join('، '))+'</small>';}
 function score(){const L={u:[0,0],a:[0,0],h:[0,0]};let t=0;
  X.qs.forEach((q,qi)=>{q.obj.forEach((o,k)=>{L[o.lv][1]+=1;if(X.ans[qi+'_'+k]===o.a){L[o.lv][0]+=1;t++;}});
   q.ess.forEach((e,k)=>{L[e.lv][1]+=2;e.m.forEach((_,j)=>{if(X.chk[qi+'_'+k+'_'+j]){L[e.lv][0]++;t++;}});});});
  return {t,L};}
-function draw(){const r=$('exRoot'),A='أبجد';let h='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان علوم</h2><p>الدرجة الكلية 24 · الزمن المقترح 45 دقيقة'+(X.done?' · اكتب «✓» أمام كل نقطة أحرزتها من مفتاح التصحيح':' · أجب ثم اضغط «تصحيح»')+'</p></div>';
+function draw(){const r=$('exRoot'),A='أبجد';let h='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان علوم</h2><p>الدرجة الكلية 24 · الزمن المقترح 45 دقيقة'+(X.done?' · التصحيح المبدئى للمقالى اقتراح آلى بمطابقة المفاهيم، فراجعه وعدّل العلامات بنفسك':' · أجب ثم اضغط «تصحيح»')+'</p></div>';
  X.qs.forEach((q,qi)=>{h+='<div class="pl-card"><h3>السؤال '+(qi+1)+' <span class="ex-lv">6 درجات · '+q.n+'. '+esc(title(q.n))+'</span></h3><b>أ) اختر الإجابة الصحيحة (درجتان)</b>';
   q.obj.forEach((o,k)=>{const key=qi+'_'+k;h+='<div class="ex-it"><div>'+(k+1)+') '+o.q+'<span class="ex-lv">'+LVN[o.lv]+' · درجة</span></div>'+o.o.map((t,j)=>{let c='pl-opt';if(X.done){if(j===o.a)c+=' ok';else if(X.ans[key]===j)c+=' no';}else if(X.ans[key]===j)c+=' ok';return '<button class="'+c+'" '+(X.done?'disabled':'onclick="exAns(\''+key+'\','+j+')"')+'>'+A[j]+') '+t+'</button>';}).join('')+(X.done&&X.ans[key]!==o.a&&o.w?'<div class="pl-fb">'+o.w+'</div>':'')+'</div>';});
   h+='<b style="display:block;margin-top:10px">ب) أجب عن الآتى (4 درجات)</b>';
   q.ess.forEach((e,k)=>{h+='<div class="ex-it"><div>'+(k+1)+') '+esc(e.q)+'<span class="ex-lv">'+LVN[e.lv]+' · درجتان</span></div><textarea class="ex-ta" placeholder="اكتب إجابتك هنا (اختيارى)" '+(X.done?'readonly':'')+' oninput="exTxt(\''+qi+'_'+k+'\',this.value)">'+esc(X.txt[qi+'_'+k]||'')+'</textarea>'
-   +(X.done?'<div class="ex-key"><b>الإجابة النموذجية:</b> '+esc(e.a)+'<br>'+e.m.map((m,j)=>'<label><input type="checkbox" '+(X.chk[qi+'_'+k+'_'+j]?'checked':'')+' onchange="exMk(\''+qi+'_'+k+'_'+j+'\',this.checked)"> ✓ درجة: '+esc(m)+'</label>').join('')+'</div>':'')+'</div>';});
+   +(X.done?'<div class="ex-key"><b>الإجابة النموذجية:</b> '+esc(e.a)+'<br>'+e.m.map((m,j)=>'<label><input type="checkbox" '+(X.chk[qi+'_'+k+'_'+j]?'checked':'')+' onchange="exMk(\''+qi+'_'+k+'_'+j+'\',this.checked)"> ✓ درجة: '+esc(m)+bdg(qi+'_'+k+'_'+j)+'</label>').join('')+'</div>':'')+'</div>';});
   h+='</div>';});
  if(!X.done)h+='<div class="pl-btns" style="margin-top:10px"><button class="pl-go" style="margin:0" onclick="exCheck()">تصحيح الامتحان ✔</button></div><div class="pl-btns"><button class="pl-btn alt" onclick="exPrint(0)">🖨️ طباعة الأسئلة</button><button class="pl-btn alt" onclick="exPrint(1)">🖨️ طباعة مع مفتاح الإجابة</button><button class="pl-btn alt" onclick="exSetup()">تغيير الدروس</button></div>';
  else h+='<div class="ex-sc" id="exSc"></div><div class="pl-btns" style="margin-top:10px"><button class="pl-btn go" onclick="exSave()">💾 حفظ النتيجة فى التقرير</button><button class="pl-btn alt" onclick="exGen()">🔁 نموذج جديد</button><button class="pl-btn alt" onclick="exPrint(1)">🖨️ طباعة مع المفتاح</button></div>';
@@ -6593,14 +6607,14 @@ window.exGen=()=>{if(sel.size<2)return;gen();window.scrollTo({top:0});};
 window.exAns=(k,j)=>{if(X.done)return;X.ans[k]=j;draw();};
 window.exTxt=(k,v)=>{X.txt[k]=v;};
 window.exMk=(k,v)=>{X.chk[k]=v;upd();};
-window.exCheck=()=>{X.done=true;draw();window.scrollTo({top:0});};
+window.exCheck=()=>{X.done=true;X.sg={};X.qs.forEach((q,qi)=>q.ess.forEach((e,k)=>e.m.forEach((m,j)=>{const key=qi+'_'+k+'_'+j,r=judge(X.txt[qi+'_'+k],m,e.a);X.sg[key]=r;if(r.s==='y')X.chk[key]=true;})));draw();window.scrollTo({top:0});};
 window.exSave=()=>{const s=score(),h=J('ex-hist',[]);h.push({d:new Date().toISOString(),t:s.t,L:s.L,ls:[...sel]});S('ex-hist',h.slice(-20));alert('تم حفظ النتيجة. تظهر فى تقرير مستوى الطالب.');};
 window.exPrint=k=>{if(!X)return;const w=window.open('','_blank');if(!w){window.print();return;}const A='أبجد';
  let h='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نموذج امتحان</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;line-height:2;color:#122A33}h1{font-size:20px}h3{margin:16px 0 4px}i{color:#1a7a4a}</style><h1>نموذج امتحان علوم — الدرجة الكلية 24 — الزمن 45 دقيقة'+(k?' (مفتاح الإجابة)':'')+'</h1><p>الاسم: ........................</p>';
  X.qs.forEach((q,i)=>{h+='<h3>السؤال '+(i+1)+' (6 درجات)</h3><b>أ) اختر الإجابة الصحيحة (درجتان)</b><ol>'+q.obj.map(o=>'<li>'+o.q+'<br>'+o.o.map((t,j)=>'('+A[j]+') '+t).join(' &nbsp; ')+(k?'<br><i>الإجابة: ('+A[o.a]+') '+o.o[o.a]+'</i>':'')+'</li>').join('')+'</ol><b>ب) أجب عن الآتى (4 درجات)</b><ol>'+q.ess.map(e=>'<li>'+esc(e.q)+' (درجتان)'+(k?'<br><i>الإجابة النموذجية: '+esc(e.a)+'</i>':'<br><br><br><br>')+'</li>').join('')+'</ol>';});
  w.document.write(h+'<script>setTimeout(function(){print()},300)<\/script>');w.document.close();};
 const _sv=window.showView;window.showView=function(id){_sv(id);if(id==='exam')setup();};
-window.EX={gen:()=>{sel=new Set(LESS);gen();return X;},score,ESS,X:()=>X};
+window.EX={gen:()=>{sel=new Set(LESS);gen();return X;},score,judge,ESS,X:()=>X};
 })();
 </script>
 <style>.tl-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:10px!important}.tl-t{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:right}.tl-t span{font-size:22px}.tl-t b{font-size:13.5px;color:var(--deep)}.tl-t small{font-size:11.5px;color:var(--ink-soft)}.tl-t:active{transform:scale(.98)}</style>
