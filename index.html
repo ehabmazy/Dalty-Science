@@ -935,6 +935,16 @@
       <div><h3>مركز مراجعة الاختبار الشهرى الثانى</h3><p>الدروس 4 إلى 7 · من طرق انتقال الحرارة حتى كيمياء التغذية، بنفس أسلوب مراجعة الشهر الأول</p></div>
       <span class="gb-cta">ابدأ المراجعة ▶</span>
     </div>
+    <div class="game-banner rv-banner" onclick="showView('placement')">
+      <span class="gb-ic">🎯</span>
+      <div><h3>اختبار تحديد المستوى</h3><p>اختر درسًا أو أكثر وسيختار التطبيق أسئلة عشوائية تقيس مستوى الطالب وتحدد ما يحتاج مراجعة</p></div>
+      <span class="gb-cta">ابدأ الاختبار ▶</span>
+    </div>
+    <div class="game-banner rv-banner" onclick="showView('report')">
+      <span class="gb-ic">📊</span>
+      <div><h3>تقرير مستوى الطالب</h3><p>للمعلم وولى الأمر · يعرض مستوى الطالب فى كل درس ويحدد الدروس التى تحتاج إلى مراجعة</p></div>
+      <span class="gb-cta">عرض التقرير ▶</span>
+    </div>
     <div class="section-label">وحدات المنهج</div>
     <div class="lesson-grid" id="unitGrid"></div>
   </div>
@@ -2157,6 +2167,16 @@
     <div class="rv-wrap" id="rvRoot"></div>
   </div>
 
+  <!-- ============ PLACEMENT VIEW ============ -->
+  <div class="lesson-view" id="view-placement">
+    <button class="back-btn" onclick="showView('units')">→ رجوع للوحدات</button>
+    <div class="pl-wrap" id="plRoot"></div>
+  </div>
+  <!-- ============ REPORT VIEW ============ -->
+  <div class="lesson-view" id="view-report">
+    <button class="back-btn" onclick="showView('units')">→ رجوع للوحدات</button>
+    <div class="rp-wrap" id="rpRoot"></div>
+  </div>
   <!-- ============ REVIEW 2 VIEW ============ -->
   <div class="lesson-view" id="view-review2">
     <button class="back-btn" onclick="showView('units')">→ رجوع للوحدات</button>
@@ -6275,6 +6295,173 @@ Object.keys(CM).forEach(u=>{
  host.insertAdjacentElement('beforebegin',c);
 });
 window.cmTap=b=>{const d=b.nextElementSibling,o=d.classList.contains('on');b.classList.toggle('on',!o);d.classList.toggle('on',!o);};
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=document.createElement('style');st.textContent=`
+.rp-wrap{max-width:780px;margin:0 auto;padding-bottom:30px}
+.rp-head{background:linear-gradient(135deg,#0A3D53,#2E9B6B);color:#fff;border-radius:22px;padding:18px;margin-top:6px;box-shadow:var(--shadow)}
+.rp-head h2{margin:0 0 4px;font-size:20px}.rp-head p{margin:0;font-size:12.5px;opacity:.9;line-height:1.7}
+.rp-name{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.rp-name input{flex:1;min-width:150px;border:none;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}
+.rp-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.rp-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.rp-stat b{display:block;font-size:22px;color:var(--deep)}.rp-stat span{font-size:11.5px;color:var(--ink-soft)}
+.rp-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:10px}
+.rp-card h3{margin:0 0 8px;font-size:15px}
+.rp-lv{display:inline-block;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:800;color:#fff}
+.rp-row{border-top:1px solid var(--line);padding:12px 0}.rp-row:first-of-type{border-top:none}
+.rp-rt{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800;font-size:14px}
+.rp-bar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin:4px 0}.rp-bar i{display:block;height:100%;border-radius:99px}
+.rp-bl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft)}
+.rp-note{font-size:12px;color:var(--ink-soft);line-height:1.8;margin-top:4px}
+.rp-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rp-btn{border:none;border-radius:12px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:800;background:var(--deep);color:#fff;cursor:pointer}
+.rp-btn.alt{background:var(--bg);color:var(--deep)}.rp-btn.go{background:var(--flame)}
+.rp-need{background:#FFF6EE;border:1px solid #F3D3BC;border-radius:14px;padding:10px 12px;margin-top:6px;font-size:13px;line-height:1.8}
+`;document.head.appendChild(st);
+const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const LV=p=>p>=85?['ممتاز','#2E9B6B']:p>=70?['جيد جدًا','#3FAFC0']:p>=55?['جيد','#E8A93F']:p>=40?['مقبول ويحتاج دعمًا','#E8622C']:['ضعيف ويحتاج متابعة','#D64545'];
+const LS=p=>p==null?['⚪','لم يبدأ','#8FA3AA']:p>=75?['🟢','متقن','#2E9B6B']:p>=50?['🟡','يحتاج مراجعة','#E8A93F']:['🔴','يحتاج مراجعة عاجلة','#D64545'];
+function review(){const m={};
+ [['RV',window.RV],['RV2',window.RV2]].forEach(([n,R])=>{try{R.build();const ts=R.tstats();Object.keys(ts).forEach(t=>{const l=R.TOP[t][1];(m[l]=m[l]||[]).push({name:R.TOP[t][0],s:ts[t]});});}catch(e){}});
+ return m;}
+function wrongBy(){const o={};try{const w=window.qzWrongAll?qzWrongAll():{};Object.keys(w).forEach(id=>{const k=id.split(':')[0].replace(/w$/,'');o[k]=(o[k]||0)+1;});}catch(e){}return o;}
+function data(){const rv=review(),wr=wrongBy();
+ const L=lessonsMeta.filter(l=>/^lesson\d+$/.test(l.id)).map(l=>{const n=+l.id.slice(6);
+  const a=progress[l.id],b=progress[l.id+'w'];let sc=0,tt=0;[a,b].forEach(x=>{if(x){sc+=x.score;tt+=x.total;}});
+  const q=tt?Math.round(sc/tt*100):null;
+  const tops=rv[n]||[];const any=tops.some(t=>t.s.seen>0);
+  const r=any?Math.round(tops.reduce((s,t)=>s+t.s.p,0)/tops.length):null;
+  const pr=J('pl-res',{})[n],pl=pr&&pr.t?Math.round(pr.c/pr.t*100):null;const parts=[q,r,pl].filter(x=>x!=null);const lvl=parts.length?Math.round(parts.reduce((s,x)=>s+x,0)/parts.length):null;
+  const weak=tops.filter(t=>t.s.seen>0&&t.s.p<75).sort((x,y)=>x.s.p-y.s.p).map(t=>t.name);
+  const unseen=tops.filter(t=>t.s.seen===0).map(t=>t.name);
+  return {n,id:l.id,title:l.title,q,r,pl,lvl,weak,unseen,wr:wr[l.id]||0,hasRev:tops.length>0,tests:(a?1:0)+(b?1:0)};});
+ return L;}
+function overall(L){const s=L.filter(x=>x.lvl!=null);return {n:s.length,p:s.length?Math.round(s.reduce((a,x)=>a+x.lvl,0)/s.length):null};}
+function needs(L){return L.filter(x=>x.lvl!=null&&x.lvl<75).sort((a,b)=>a.lvl-b.lvl);}
+function nm(){return (J('rp-name','')||'').trim();}
+function textReport(){const L=data(),o=overall(L),nd=needs(L);
+ let t='📊 تقرير مستوى الطالب'+(nm()?': '+nm():'')+'\nالتاريخ: '+new Date().toLocaleDateString('ar-EG')+'\n';
+ t+=o.p==null?'لم يبدأ الطالب أى نشاط بعد.\n':'المستوى العام: '+LV(o.p)[0]+' ('+o.p+'%) — بناءً على '+o.n+' من '+L.length+' دروس\n';
+ if(nd.length){t+='\n🎯 الدروس التى تحتاج مراجعة:\n';nd.forEach(x=>{t+='• '+x.title+' ('+x.lvl+'%)'+(x.weak.length?' — ركّز على: '+x.weak.slice(0,3).join('، '):'')+'\n';});}
+ else if(o.p!=null)t+='\nلا توجد دروس تحت مستوى الإتقان حاليًا 👏\n';
+ const ns=L.filter(x=>x.lvl==null);if(ns.length)t+='\n⚪ لم تبدأ: '+ns.map(x=>x.title).join('، ')+'\n';
+ return t;}
+function render(){const L=data(),o=overall(L),nd=needs(L),root=$('rpRoot');if(!root)return;
+ const lv=o.p==null?null:LV(o.p);
+ const done=L.reduce((s,x)=>s+x.tests,0),wrong=L.reduce((s,x)=>s+x.wr,0);
+ let gen='';try{const g=GEN_EXAMS.filter(e=>genRes[e.id]);if(g.length)gen='<div class="rp-card"><h3>🏆 الاختبارات العامة</h3>'+g.map(e=>'<div class="rp-bl" style="font-size:13px;padding:3px 0"><span>'+esc(e.title)+'</span><b>أفضل نتيجة '+genRes[e.id].best+'%</b></div>').join('')+'</div>';}catch(e){}
+ let h='<div class="rp-head"><h2>📊 تقرير مستوى الطالب</h2><p>للمعلم وولى الأمر: يلخّص أداء الطالب فى اختبارات الدروس ومراكز المراجعة، ويحدد الدروس التى تحتاج إلى مراجعة. البيانات من نشاط الطالب على هذا الجهاز.</p><div class="rp-name"><input id="rpName" placeholder="اسم الطالب (اختيارى)" value="'+esc(nm())+'" oninput="rpName(this.value)"></div></div>';
+ h+='<div class="rp-sum"><div class="rp-stat"><b style="color:'+(lv?lv[1]:'#8FA3AA')+'">'+(o.p==null?'—':o.p+'%')+'</b><span>المستوى العام'+(lv?' · '+lv[0]:'')+'</span></div><div class="rp-stat"><b>'+o.n+'/'+L.length+'</b><span>دروس بدأها الطالب</span></div><div class="rp-stat"><b>'+done+'</b><span>اختبارات دروس مكتملة</span></div><div class="rp-stat"><b style="color:'+(wrong?'var(--red)':'var(--green)')+'">'+wrong+'</b><span>أخطاء لم تُعالَج</span></div></div>';
+ h+='<div class="rp-card"><h3>🎯 الدروس التى تحتاج إلى مراجعة</h3>';
+ if(o.p==null)h+='<div class="rp-note">لم يبدأ الطالب أى اختبار أو مراجعة بعد. اطلب منه البدء باختبارات الدروس ثم مراكز المراجعة.</div>';
+ else if(!nd.length)h+='<div class="rp-note">🟢 ممتاز! كل الدروس التى بدأها الطالب عند مستوى الإتقان (75% فأكثر).</div>';
+ else nd.forEach(x=>{const s=LS(x.lvl);h+='<div class="rp-need">'+s[0]+' <b>'+esc(x.title)+'</b> — '+x.lvl+'%'+(x.weak.length?'<br>ركّز على: '+esc(x.weak.slice(0,3).join('، ')):'')+(x.wr?'<br>أخطاء تنتظر العلاج: '+x.wr:'')+'</div>';});
+ h+='<div class="rp-btns"><button class="rp-btn" onclick="rpCopy()">📋 نسخ التقرير للمشاركة</button><button class="rp-btn alt" onclick="rpPrint()">🖨️ طباعة / PDF</button><button class="rp-btn go" onclick="showView(\'placement\')">🎯 اختبار تحديد المستوى</button></div></div>';
+ h+='<div class="rp-card"><h3>📚 مستوى كل درس</h3>';
+ L.forEach(x=>{const s=LS(x.lvl),bar=(v,c)=>'<div class="rp-bar"><i style="width:'+(v||0)+'%;background:'+c+'"></i></div>';
+  const rev=x.n<=7?"showView('"+(x.n<=3?'review':'review2')+"')":null;
+  h+='<div class="rp-row"><div class="rp-rt"><span>'+esc(x.title)+'</span><span class="rp-lv" style="background:'+s[2]+'">'+s[0]+' '+s[1]+'</span></div>'
+   +'<div class="rp-bl"><span>اختبارات الدرس</span><span>'+(x.q==null?'لم يُحَل':x.q+'%')+'</span></div>'+bar(x.q,'var(--deep)')
+   +(x.hasRev?'<div class="rp-bl"><span>مركز المراجعة</span><span>'+(x.r==null?'لم يبدأ':x.r+'%')+'</span></div>'+bar(x.r,'var(--purple)'):'')
+   +(x.pl!=null?'<div class="rp-bl"><span>اختبار تحديد المستوى</span><span>'+x.pl+'%</span></div>'+bar(x.pl,'var(--flame)'):'')+(x.weak.length?'<div class="rp-note">⚠️ محاور تحتاج تقوية: '+esc(x.weak.slice(0,4).join('، '))+'</div>':'')
+   +(x.unseen.length&&x.r!=null?'<div class="rp-note">🌱 محاور لم تُراجَع: '+esc(x.unseen.slice(0,4).join('، '))+'</div>':'')
+   +(x.wr?'<div class="rp-note">❌ أخطاء لم تُعالَج: '+x.wr+'</div>':'')
+   +'<div class="rp-btns"><button class="rp-btn alt" onclick="showView(\''+x.id+'\')">افتح الدرس</button>'+(rev?'<button class="rp-btn go" onclick="'+rev+'">ابدأ المراجعة</button>':'')+'</div></div>';});
+ h+='</div>'+gen+'<div class="rp-note" style="text-align:center;margin-top:12px">المستوى = متوسط نتيجة اختبارات الدرس وإتقان محاور المراجعة وآخر اختبار تحديد مستوى. الإتقان 75% فأكثر.</div>';
+ root.innerHTML=h;}
+window.rpName=v=>{try{localStorage.setItem('rp-name',JSON.stringify(v))}catch(e){}};
+window.rpCopy=()=>{const t=textReport();const ok=()=>alert('تم نسخ التقرير. الصقه فى واتساب أو أى رسالة.');
+ if(navigator.share){navigator.share({text:t}).catch(()=>{});return;}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>prompt('انسخ التقرير:',t));else prompt('انسخ التقرير:',t);};
+window.rpPrint=()=>{const L=data(),o=overall(L);const w=window.open('','_blank');if(!w){window.print();return;}
+ const rows=L.map(x=>{const s=LS(x.lvl);return '<tr><td>'+esc(x.title)+'</td><td>'+(x.q==null?'—':x.q+'%')+'</td><td>'+(x.r==null?'—':x.r+'%')+'</td><td>'+(x.lvl==null?'—':x.lvl+'%')+'</td><td>'+s[0]+' '+s[1]+'</td><td>'+esc(x.weak.slice(0,3).join('، '))+'</td></tr>';}).join('');
+ w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>تقرير مستوى الطالب</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#122A33}h1{font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #ccd;padding:6px 8px;text-align:right}th{background:#EEF3F4}</style><h1>📊 تقرير مستوى الطالب'+(nm()?': '+esc(nm()):'')+'</h1><p>التاريخ: '+new Date().toLocaleDateString('ar-EG')+' · المستوى العام: <b>'+(o.p==null?'—':LV(o.p)[0]+' ('+o.p+'%)')+'</b></p><table><tr><th>الدرس</th><th>اختبارات الدرس</th><th>المراجعة</th><th>المستوى</th><th>الحالة</th><th>محاور تحتاج تقوية</th></tr>'+rows+'</table><p style="font-size:12px;color:#556">المستوى = متوسط نتيجة اختبارات الدرس وإتقان محاور المراجعة. الإتقان 75% فأكثر.</p><script>setTimeout(function(){print()},300)<\/script>');w.document.close();};
+const _sv=window.showView;window.showView=function(id){_sv(id);if(id==='report')render();};
+window.RP={data,overall,needs,text:textReport};
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const st=document.createElement('style');st.textContent=`
+.pl-wrap{max-width:780px;margin:0 auto;padding-bottom:30px}
+.pl-head{background:linear-gradient(135deg,#C64A19,#7B4FA0);color:#fff;border-radius:22px;padding:18px;margin-top:6px;box-shadow:var(--shadow)}
+.pl-head h2{margin:0 0 4px;font-size:20px}.pl-head p{margin:0;font-size:12.5px;opacity:.92;line-height:1.7}
+.pl-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:10px}
+.pl-card h3{margin:0 0 8px;font-size:15px}
+.pl-chips{display:flex;flex-wrap:wrap;gap:7px}
+.pl-chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-align:right}
+.pl-chip.on{border-color:var(--deep);background:#E5F3F7;color:var(--deep)}
+.pl-ul{font-size:12px;font-weight:800;color:var(--ink-soft);margin:10px 0 6px}
+.pl-go{width:100%;border:none;border-radius:16px;padding:14px;font:inherit;font-size:16px;font-weight:800;background:var(--flame);color:#fff;cursor:pointer;margin-top:12px}
+.pl-go:disabled{background:#B9C6CB;cursor:not-allowed}
+.pl-btn{border:none;border-radius:12px;padding:9px 14px;font:inherit;font-size:13px;font-weight:800;background:var(--deep);color:#fff;cursor:pointer}
+.pl-btn.alt{background:var(--bg);color:var(--deep)}.pl-btn.go{background:var(--flame)}
+.pl-prog{height:8px;border-radius:99px;background:var(--bg);overflow:hidden}.pl-prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.pl-tag{display:inline-block;background:var(--bg);color:var(--deep);border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800}
+.pl-q{font-size:16px;font-weight:800;line-height:1.9;margin:10px 0}
+.pl-opt{display:block;width:100%;text-align:right;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:inherit;font-size:14.5px;margin-top:8px;cursor:pointer;color:var(--ink)}
+.pl-opt.ok{border-color:var(--green);background:#E8F6EF}.pl-opt.no{border-color:var(--red);background:#FCECEC}.pl-opt:disabled{cursor:default}
+.pl-fb{margin-top:10px;font-size:13px;line-height:1.8;color:var(--ink-soft)}
+.pl-big{text-align:center;padding:8px 0}.pl-big b{font-size:44px;display:block}
+.pl-row{border-top:1px solid var(--line);padding:10px 0}.pl-row:first-of-type{border-top:none}
+.pl-rt{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:13.5px;flex-wrap:wrap}
+.pl-bar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin:5px 0}.pl-bar i{display:block;height:100%;border-radius:99px}
+.pl-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+`;document.head.appendChild(st);
+const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const LV=p=>p>=85?['ممتاز','#2E9B6B']:p>=70?['جيد جدًا','#3FAFC0']:p>=55?['جيد','#E8A93F']:p>=40?['مقبول ويحتاج دعمًا','#E8622C']:['ضعيف ويحتاج متابعة','#D64545'];
+const lessons=()=>lessonsMeta.filter(l=>/^lesson\d+$/.test(l.id));
+const title=n=>{const l=lessons().find(x=>x.id==='lesson'+n);return l?l.title:'الدرس '+n;};
+let sel=new Set(),cnt=10,ses=null;
+function pool(n){const seen=new Set(),out=[];
+ const add=(q,o,c,w)=>{if(!q||!o||seen.has(q))return;seen.add(q);out.push({n,q,o,c,w});};
+ (quizzes[n]||[]).forEach(x=>add(x.q,x.opts,x.correct));
+ (weeklyQuizzes[n]||[]).forEach(x=>add(x.q,x.opts,x.correct));
+ (window.GM_Q||[]).forEach(x=>{if(x.l===n)add(x.q,x.o,0,x.w);});
+ return out;}
+function pick(){const ns=[...sel].sort((a,b)=>a-b),P={};ns.forEach(n=>P[n]=shuf(pool(n)));
+ const out=[];let more=true;while(out.length<cnt&&more){more=false;for(const n of ns){if(out.length>=cnt)break;if(P[n].length){out.push(P[n].pop());more=true;}}}
+ return shuf(out).map(x=>{const idx=shuf(x.o.map((_,i)=>i));return {n:x.n,q:x.q,o:idx.map(i=>x.o[i]),a:idx.indexOf(x.c),w:x.w};});}
+function setup(){ses=null;const r=$('plRoot');if(!r)return;
+ const U=[['الوحدة الأولى: المادة والطاقة',[1,2,3,4]],['الوحدة الثانية: التفاعلات الكيميائية',[5,6,7]],['الوحدة الثالثة: الطاقة فى البناء الضوئى والتنفس',[8,9]],['الوحدة الرابعة: العمليات الچيولوچية',[10,11]]];
+ let h='<div class="pl-head"><h2>🎯 اختبار تحديد المستوى</h2><p>اختر درسًا أو أكثر، فيختار التطبيق أسئلة عشوائية متوازنة من الدروس المحددة ويقيس مستوى الطالب ويحدد ما يحتاج إلى مراجعة.</p></div><div class="pl-card"><h3>1) اختر الدروس</h3><div class="pl-btns" style="margin:0 0 4px"><button class="pl-btn alt" onclick="plAll(1)">تحديد الكل</button><button class="pl-btn alt" onclick="plAll(0)">مسح</button></div>';
+ U.forEach(([t,ns])=>{h+='<div class="pl-ul">'+t+'</div><div class="pl-chips">'+ns.map(n=>'<button class="pl-chip'+(sel.has(n)?' on':'')+'" onclick="plTog('+n+')">'+(sel.has(n)?'✓ ':'')+n+'. '+title(n)+'</button>').join('')+'</div>';});
+ h+='</div><div class="pl-card"><h3>2) عدد الأسئلة</h3><div class="pl-chips">'+[10,15,20,30].map(c=>'<button class="pl-chip'+(cnt===c?' on':'')+'" onclick="plCnt('+c+')">'+c+' سؤالًا</button>').join('')+'</div>';
+ const tot=[...sel].reduce((s,n)=>s+pool(n).length,0);
+ h+='<div class="pl-fb">'+(sel.size?'الدروس المحددة: '+sel.size+' · الأسئلة المتاحة: '+tot+(tot<cnt?' (سيُستخدم المتاح فقط)':''):'اختر درسًا واحدًا على الأقل.')+'</div><button class="pl-go" '+(sel.size?'':'disabled')+' onclick="plStart()">ابدأ الاختبار ▶</button></div>';
+ r.innerHTML=h;}
+function show(){const r=$('plRoot'),q=ses.qs[ses.i];
+ r.innerHTML='<div class="pl-card"><div class="pl-prog"><i style="width:'+(ses.i/ses.qs.length*100)+'%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span class="pl-tag">'+(ses.i+1)+' / '+ses.qs.length+'</span><span class="pl-tag">'+q.n+'. '+title(q.n)+'</span></div><div class="pl-q">'+q.q+'</div>'+q.o.map((o,i)=>'<button class="pl-opt" onclick="plAns('+i+')">'+o+'</button>').join('')+'<div id="plFb"></div></div>';}
+function done(){const by={};ses.qs.forEach((q,i)=>{const b=by[q.n]=by[q.n]||{c:0,t:0};b.t++;if(ses.ok[i])b.c++;});
+ const c=ses.ok.filter(Boolean).length,t=ses.qs.length,res=J('pl-res',{}),d=new Date().toISOString();
+ Object.keys(by).forEach(n=>{res[n]={c:by[n].c,t:by[n].t,d};});S('pl-res',res);
+ const hist=J('pl-hist',[]);hist.push({d,ls:Object.keys(by).map(Number),c,t});S('pl-hist',hist.slice(-20));
+ const p=Math.round(c/t*100),lv=LV(p);
+ const rows=Object.keys(by).map(Number).sort((a,b)=>a-b).map(n=>{const x=by[n],pp=Math.round(x.c/x.t*100),col=pp>=75?'#2E9B6B':pp>=50?'#E8A93F':'#D64545',rev=n<=7?"showView('"+(n<=3?'review':'review2')+"')":null;
+  return '<div class="pl-row"><div class="pl-rt"><span>'+(pp>=75?'🟢':pp>=50?'🟡':'🔴')+' '+n+'. '+title(n)+'</span><span>'+x.c+'/'+x.t+' · '+pp+'%</span></div><div class="pl-bar"><i style="width:'+pp+'%;background:'+col+'"></i></div>'+(pp<75?'<div class="pl-fb">يحتاج إلى مراجعة.</div><div class="pl-btns"><button class="pl-btn alt" onclick="showView(\'lesson'+n+'\')">افتح الدرس</button>'+(rev?'<button class="pl-btn go" onclick="'+rev+'">ابدأ المراجعة</button>':'')+'</div>':'')+'</div>';}).join('');
+ const need=Object.keys(by).filter(n=>by[n].c/by[n].t<.75).map(Number);
+ $('plRoot').innerHTML='<div class="pl-card"><div class="pl-big"><b style="color:'+lv[1]+'">'+p+'%</b><span class="pl-tag" style="background:'+lv[1]+';color:#fff">المستوى: '+lv[0]+'</span><div class="pl-fb">أجاب الطالب إجابة صحيحة عن '+c+' من '+t+' أسئلة</div></div></div><div class="pl-card"><h3>📚 النتيجة حسب الدرس</h3>'+rows+'<div class="pl-fb">'+(need.length?'🎯 الدروس التى تحتاج مراجعة: '+need.map(title).join('، '):'🟢 ممتاز! كل الدروس المختارة عند مستوى الإتقان.')+'</div></div><div class="pl-btns" style="margin-top:10px"><button class="pl-btn go" onclick="plStart()">🔁 اختبار جديد بنفس الدروس</button><button class="pl-btn alt" onclick="plSetup()">تغيير الدروس</button><button class="pl-btn alt" onclick="showView(\'report\')">📊 تقرير المستوى</button></div>';
+ ses=null;}
+window.plSetup=setup;
+window.plTog=n=>{sel.has(n)?sel.delete(n):sel.add(n);setup();};
+window.plAll=f=>{sel=new Set(f?lessons().map(l=>+l.id.slice(6)):[]);setup();};
+window.plCnt=c=>{cnt=c;setup();};
+window.plStart=()=>{if(!sel.size)return;const qs=pick();if(!qs.length)return;ses={qs,i:0,ok:[]};show();window.scrollTo({top:0});};
+window.plAns=i=>{if(!ses||ses.lock)return;ses.lock=1;const q=ses.qs[ses.i],ok=i===q.a;ses.ok[ses.i]=ok;
+ document.querySelectorAll('#plRoot .pl-opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===i)b.classList.add('no');});
+ const last=ses.i===ses.qs.length-1;
+ $('plFb').innerHTML='<div class="pl-fb">'+(ok?'✅ إجابة صحيحة':'❌ إجابة غير صحيحة')+(q.w&&!ok?'<br>'+q.w:'')+'</div><div class="pl-btns"><button class="pl-btn go" onclick="plNext()">'+(last?'عرض النتيجة':'السؤال التالى ▶')+'</button></div>';};
+window.plNext=()=>{if(!ses)return;ses.lock=0;ses.i++;ses.i>=ses.qs.length?done():show();};
+const _sv=window.showView;window.showView=function(id){_sv(id);if(id==='placement'&&!ses)setup();};
+window.PL={pool,pick:()=>pick(),sel:()=>sel,setSel:a=>{sel=new Set(a)},setCnt:c=>{cnt=c}};
 })();
 </script>
 </body>
