@@ -924,6 +924,17 @@
       </div>
       <a href="https://www.youtube.com/channel/UCjKm7H3s_4c1rbEUbnxecjQ" target="_blank" rel="noopener">زيارة القناة ↗</a>
     </div>
+    <div class="section-label">📚 مراجعة الاختبارات الشهرية</div>
+    <div class="game-banner rv-banner" onclick="showView('review')">
+      <span class="gb-ic">📚</span>
+      <div><h3>مركز مراجعة الاختبار الشهرى الأول</h3><p>الدروس 1 إلى 3 · أسئلة الكتاب والتقويمات بأساليب متنوعة، تكرار ذكى، محاكاة اختبار، وخريطة تكشف نقاط ضعفك</p></div>
+      <span class="gb-cta">ابدأ المراجعة ▶</span>
+    </div>
+    <div class="game-banner rv-banner" onclick="showView('review2')">
+      <span class="gb-ic">📚</span>
+      <div><h3>مركز مراجعة الاختبار الشهرى الثانى</h3><p>الدروس 4 إلى 7 · من طرق انتقال الحرارة حتى كيمياء التغذية، بنفس أسلوب مراجعة الشهر الأول</p></div>
+      <span class="gb-cta">ابدأ المراجعة ▶</span>
+    </div>
     <div class="section-label">وحدات المنهج</div>
     <div class="lesson-grid" id="unitGrid"></div>
   </div>
@@ -971,11 +982,6 @@
       </div>
     </a>
 
-    <div class="game-banner rv-banner" onclick="showView('review')">
-      <span class="gb-ic">📚</span>
-      <div><h3>مركز مراجعة الاختبار الشهرى الأول</h3><p>الدروس 1 إلى 3 · أسئلة الكتاب والتقويمات بأساليب متنوعة، تكرار ذكى، محاكاة اختبار، وخريطة تكشف نقاط ضعفك</p></div>
-      <span class="gb-cta">ابدأ المراجعة ▶</span>
-    </div>
     <div class="game-banner" onclick="gmOpen('u1')">
       <span class="gb-ic">🎮</span>
       <div><h3>لعبة: مهندس الحلول الذكية</h3><p>حلّ مشكلات حياتية حقيقية بما تعلمته فى الوحدة الأولى واجمع النقاط والألقاب!</p></div>
@@ -2147,8 +2153,14 @@
 
   <!-- ============ REVIEW VIEW ============ -->
   <div class="lesson-view" id="view-review">
-    <button class="back-btn" onclick="showView('home')">→ رجوع للوحدة الأولى</button>
+    <button class="back-btn" onclick="showView('units')">→ رجوع للوحدات</button>
     <div class="rv-wrap" id="rvRoot"></div>
+  </div>
+
+  <!-- ============ REVIEW 2 VIEW ============ -->
+  <div class="lesson-view" id="view-review2">
+    <button class="back-btn" onclick="showView('units')">→ رجوع للوحدات</button>
+    <div class="rv-wrap" id="r2Root"></div>
   </div>
 
   <!-- ============ GAME VIEW ============ -->
@@ -5902,6 +5914,187 @@ const _sv=window.showView;window.showView=function(id){if(id!=='review'){clearIn
 window.RV={cur:()=>cur,ses:()=>ses,build:()=>{load();build();return BANK;},tstats:()=>tstats(),ready:()=>ready(tstats()),TOP};
 })();
 
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const TOP={d1:['التوصيل الحرارى والموصلات والعوازل',4],d2:['الحمل الحرارى',4],d3:['الإشعاع الحرارى',4],d4:['الاتزان الحرارى واتجاه انتقال الحرارة',4],e1:['مفهوم التفاعل والتغير الكيميائى والفيزيائى',5],e2:['دلائل حدوث التفاعل الكيميائى',5],e3:['الصيغ الكيميائية للمركبات',5],f1:['المعادلة الرمزية ورموز الحالة والشروط',6],f2:['قانون بقاء الكتلة',6],f3:['وزن المعادلة الكيميائية',6],g1:['الكربوهيدرات',7],g2:['الدهون',7],g3:['البروتينات',7],g4:['الكشف عن المواد الغذائية',7]};
+const LN={4:'الدرس الرابع: طرق انتقال الحرارة',5:'الدرس الخامس: التفاعلات الكيميائية',6:'الدرس السادس: المعادلة الكيميائية',7:'الدرس السابع: كيمياء التغذية'};
+const NEW=[
+{k:'tf',l:4,t:'d1',q:'تنتقل الحرارة بالتوصيل فى المواد الصلبة باهتزاز الجسيمات فى مواضعها دون أن تنتقل من أماكنها.',a:true,w:'الجسيمات الأعلى طاقة تصطدم بجاراتها فتنقل لها الطاقة، وتظل كل جسيمة فى موضعها.',h:'هل تنتقل الجسيمات نفسها أم الطاقة؟'},
+{k:'tf',l:4,t:'d2',q:'يحدث الحمل الحرارى فى المواد الصلبة.',a:false,w:'الحمل خاص بالموائع (السوائل والغازات) لأن جسيماتها تتحرك وتنتقل حاملة الطاقة.',h:'أى الحالات تنساب جسيماتها؟'},
+{k:'tf',l:4,t:'d3',q:'يحتاج الإشعاع الحرارى إلى وسط مادى لينتقل.',a:false,w:'ينتقل الإشعاع فى الفراغ، وبه تصل حرارة الشمس إلى الأرض.',h:'تذكر وصول حرارة الشمس.'},
+{k:'tf',l:4,t:'d3',q:'الأسطح السوداء المعتمة أفضل فى امتصاص الإشعاع الحرارى من الأسطح اللامعة.',a:true,w:'الأسطح اللامعة تعكس الإشعاع، أما القاتمة المعتمة فتمتصه.',h:'لماذا يرتدى رجال الإطفاء ملابس فضية؟'},
+{k:'tf',l:4,t:'d4',q:'تنتقل الحرارة بين جسمين متلامسين من الجسم الأقل درجة حرارة إلى الأعلى.',a:false,w:'تنتقل دائمًا من الجسم الأعلى درجة حرارة إلى الأقل حتى الاتزان الحرارى.',h:'اتجاه الانتقال من الساخن إلى...؟'},
+{k:'mcq',l:4,t:'d2',q:'يرتفع الهواء الساخن لأعلى فى الغرفة لأن:',o:['كثافته أقل من كثافة الهواء البارد','كثافته أكبر من كثافة الهواء البارد','كتلته تزداد','حجمه يقل'],w:'بالتسخين يتمدد الهواء فتقل كثافته فيرتفع، ويحل محله الهواء البارد الأكثر كثافة فتتكوّن تيارات الحمل.',h:'قارن كثافة الساخن بالبارد.'},
+{k:'mcq',l:4,t:'d1',q:'أى المواد التالية تُعد عازلة للحرارة؟',o:['الخشب','النحاس','الألومنيوم','الحديد'],w:'الخشب والبلاستيك والهواء عوازل حرارية، أما المعادن فموصلات جيدة.',h:'مقابض أوانى الطهى مصنوعة من...'},
+{k:'mcq',l:4,t:'d4',q:'يتوقف انتقال الحرارة الصافى بين جسمين متلامسين عندما:',o:['تتساوى درجتا حرارتهما','تتساوى كتلتاهما','تتساوى حالتاهما الفيزيائية','تتساوى كثافتاهما'],w:'تسمى هذه الحالة الاتزان الحرارى.',h:'ما اسم هذه الحالة؟'},
+{k:'mcq',l:4,t:'d3',q:'يُفضَّل طلاء مبانى المناطق الحارة باللون الأبيض لأن اللون الأبيض:',o:['يعكس معظم الإشعاع الحرارى','يمتص الإشعاع الحرارى','يوصل الحرارة بالتوصيل','يزيد من الحمل الحرارى'],w:'الأسطح الفاتحة اللامعة تعكس الإشعاع فتبقى المبانى أبرد.',h:'الفاتح يعكس أم يمتص؟'},
+{k:'match',l:4,t:'d1',q:'طابق كل موقف بطريقة انتقال الحرارة:',p:[['ملعقة معدنية ساخنة فى كوب شاى','توصيل'],['تيارات الهواء حول المدفأة','حمل'],['وصول حرارة الشمس إلى الأرض','إشعاع'],['تلامس كأسين مختلفين فى الحرارة حتى تتساوى','اتزان حرارى']],w:'التوصيل بالتلامس فى الصلب، والحمل فى الموائع، والإشعاع فى الفراغ.',h:'ابدأ بالإشعاع: الشمس.'},
+{k:'order',l:4,t:'d2',q:'رتب مراحل تكوّن تيار الحمل فى غلاية ماء تُسخَّن من أسفل:',it:['يسخن الماء السفلى وتقل كثافته','يرتفع الماء الساخن لأعلى','يبرد الماء عند السطح وتزداد كثافته','يهبط الماء البارد لأسفل','تتكرر الدورة وتتكوّن تيارات الحمل'],w:'الساخن يصعد والبارد يهبط فتتكوّن دورة مستمرة.',h:'ابدأ بما يحدث عند قاع الغلاية.'},
+{k:'tf',l:5,t:'e1',q:'التفاعل الكيميائى يتضمن كسر روابط فى المتفاعلات وتكوين روابط جديدة فى النواتج.',a:true,w:'هذا هو تعريف التفاعل الكيميائى، وبه تنتج مواد جديدة.',h:'ماذا يحدث للروابط؟'},
+{k:'tf',l:5,t:'e1',q:'انصهار الشمع تغير كيميائى لأنه ينتج مادة جديدة.',a:false,w:'الانصهار تغير فيزيائى لا يغيّر تركيب المادة، أما احتراق الشمع فهو الكيميائى.',h:'هل تكوّنت مادة جديدة؟'},
+{k:'tf',l:5,t:'e2',q:'تكوّن راسب وتصاعد غاز وتغير اللون من دلائل حدوث التفاعل الكيميائى.',a:true,w:'من الدلائل أيضًا انبعاث الضوء والحرارة.',h:'اذكر دلائل التفاعل.'},
+{k:'mcq',l:5,t:'e2',q:'عند خلط محلولى نترات الفضة وكلوريد الصوديوم يتكوّن:',o:['راسب أبيض من كلوريد الفضة','غاز ثانى أكسيد الكربون','محلول أزرق','شرارة ضوئية'],w:'AgNO₃ + NaCl ← AgCl (راسب أبيض) + NaNO₃.',h:'الدليل هنا هو تكوّن راسب.'},
+{k:'mcq',l:5,t:'e1',q:'أى مما يلى تغير فيزيائى؟',o:['ذوبان السكر فى الماء','صدأ الحديد','احتراق الخشب','تعفّن الخبز'],w:'ذوبان السكر لا يكوّن مادة جديدة ويمكن استرجاع السكر بتبخير الماء.',h:'أى تغير لا ينتج مادة جديدة؟'},
+{k:'match',l:5,t:'e3',q:'طابق كل مركب بصيغته الكيميائية:',p:[['كلوريد الصوديوم','NaCl'],['حمض الهيدروكلوريك','HCl'],['هيدروكسيد الصوديوم','NaOH'],['أكسيد الماغنسيوم','MgO']],w:'تُكتب الصيغة بالرمزين مع مراعاة التكافؤ.',h:'ابدأ بالصيغة الأسهل: HCl.'},
+{k:'match',l:5,t:'e2',q:'طابق كل مشاهدة بالدليل على حدوث التفاعل:',p:[['عكارة بيضاء عند خلط محلولين','تكوّن راسب'],['فوران عند إضافة الخل إلى صودا الخبز','تصاعد غاز'],['زوال اللون الأزرق لمحلول كبريتات النحاس','تغير اللون'],['توهج شريط الماغنسيوم عند اشتعاله','ضوء وحرارة']],w:'لكل تفاعل دليل أو أكثر يمكن ملاحظته.',h:'الفوران يدل على غاز.'},
+{k:'tf',l:6,t:'f2',q:'تكون كتلة المتفاعلات مساوية لكتلة النواتج فى تفاعل يتم داخل وعاء مغلق.',a:true,w:'قانون بقاء الكتلة: الذرات لا تفنى ولا تستحدث بل يُعاد ترتيبها.',h:'من صاغ القانون؟ لافوازييه.'},
+{k:'tf',l:6,t:'f3',q:'نغيّر الأعداد التحتية فى الصيغ لموازنة المعادلة الكيميائية.',a:false,w:'نغيّر المعاملات فقط؛ تغيير الأعداد التحتية يغيّر المادة نفسها.',h:'ماذا نغيّر عند الوزن؟'},
+{k:'mcq',l:6,t:'f3',q:'معاملات المعادلة Mg + O₂ ← MgO بعد الوزن على الترتيب هى:',o:['2 ، 1 ، 2','1 ، 1 ، 1','1 ، 2 ، 2','2 ، 2 ، 1'],w:'2Mg + O₂ ← 2MgO: ذرتان من كل عنصر فى الطرفين.',h:'اجعل ذرات الأكسجين متساوية أولًا.'},
+{k:'mcq',l:6,t:'f2',q:'احترق 12 جم من الماغنسيوم تمامًا مع 8 جم من الأكسجين، فتكون كتلة أكسيد الماغنسيوم الناتج:',o:['20 جم','4 جم','12 جم','96 جم'],w:'كتلة النواتج = كتلة المتفاعلات = 12 + 8 = 20 جم.',h:'اجمع كتلتى المتفاعلين.'},
+{k:'mcq',l:6,t:'f1',q:'الرمز (aq) بجوار صيغة مادة فى المعادلة يدل على أنها:',o:['مذابة فى الماء','صلبة','غازية','سائلة نقية'],w:'(aq) تعنى محلولًا مائيًا.',h:'aq من aqueous أى مائى.'},
+{k:'mcq',l:6,t:'f1',q:'الرمز Δ فوق السهم فى المعادلة الكيميائية يعنى:',o:['التسخين','التبريد','زيادة الضغط','الإضاءة'],w:'يدل الرمز Δ على أن التفاعل يحتاج إلى تسخين.',h:'شرط من شروط التفاعل.'},
+{k:'order',l:6,t:'f3',q:'رتب خطوات وزن المعادلة الكيميائية:',it:['كتابة الصيغ الصحيحة للمتفاعلات والنواتج','حصر عدد ذرات كل عنصر فى الطرفين','وضع المعاملات أمام الصيغ لتتساوى الذرات','التحقق من تساوى الذرات فى الطرفين'],w:'نعدّل المعاملات فقط ثم نتحقق.',h:'تبدأ بكتابة الصيغ.'},
+{k:'match',l:6,t:'f1',q:'طابق كل رمز بمعناه فى المعادلة:',p:[['(s)','حالة صلبة'],['(l)','حالة سائلة'],['(g)','حالة غازية'],['(aq)','محلول مائى']],w:'رموز الحالة الفيزيائية توضع بعد الصيغ.',h:'g من gas.'},
+{k:'tf',l:7,t:'g2',q:'تمد الدهون الجسم بطاقة تعادل ضعفى ما تمده به الكربوهيدرات.',a:true,w:'الدهون مصدر مركّز للطاقة، لكن الإفراط فيها ضار.',h:'قارن الطاقة من الدهون بالكربوهيدرات.'},
+{k:'tf',l:7,t:'g3',q:'تتكون البروتينات من وحدات تسمى الأحماض الأمينية.',a:true,w:'الأحماض الأمينية تحتوى C وH وO وN وغالبًا P.',h:'وحدة بناء البروتين.'},
+{k:'tf',l:7,t:'g1',q:'النشا من الكربوهيدرات الأحادية.',a:false,w:'النشا كربوهيدرات عديدة، أما الأحادية فمثل الجلوكوز والفركتوز.',h:'عدد وحدات السكر فى النشا كبير.'},
+{k:'mcq',l:7,t:'g4',q:'الكاشف المستخدم للكشف عن النشا هو:',o:['محلول اليود','محلول بندكت','محلول بيوريت','سودان 4'],w:'يتحول اليود من البنى المصفر إلى الأزرق القاتم فى وجود النشا.',h:'تغير إلى أزرق قاتم.'},
+{k:'mcq',l:7,t:'g4',q:'أعطت عينة طعام لونًا بنفسجيًا مع محلول بيوريت، فهى تحتوى على:',o:['بروتين','نشا','دهون','جلوكوز'],w:'بيوريت للكشف عن البروتين: من الأزرق إلى البنفسجى.',h:'بيوريت للبروتين.'},
+{k:'match',l:7,t:'g4',q:'طابق كل كاشف بالمادة التى يكشف عنها:',p:[['بندكت مع التسخين','جلوكوز'],['اليود','نشا'],['سودان 4','دهون'],['بيوريت','بروتين']],w:'لكل مادة غذائية كاشف مميز ونتيجة لونية.',h:'اليود يعطى أزرق قاتم.'},
+{k:'match',l:7,t:'g1',q:'طابق كل كربوهيدرات بوصفه:',p:[['جلوكوز','سكر أحادى'],['سكروز','جلوكوز + فركتوز'],['النشا','يخزنه النبات'],['السليلوز','فى جدر الخلايا النباتية']],w:'الأحادى وحدة واحدة، والمحدود من 2 إلى 10 وحدات، والعديد أكثر من 10 وحدات.',h:'السكروز من وحدتين.'},
+{k:'order',l:7,t:'g4',q:'رتب ألوان محلول بندكت بزيادة تركيز الجلوكوز (مع التسخين):',it:['أزرق','أخضر','برتقالى','أحمر'],w:'يتدرج اللون من الأزرق حتى الأحمر كلما زاد التركيز.',h:'يبدأ باللون الأصلى للكاشف.'}
+];
+
+const MV=[.15,.4,.65,.85,1];
+let BANK=[],BY={},S,MUTE=false,F=0,ses=null,cur=null,tmr=null;
+function shuf(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);}
+function aw(t,l,ans){return 'الإجابة الصحيحة: «'+ans+'». محور «'+TOP[t][0]+'» — راجع الدرس '+l+'.';}
+
+function tpc(n,txt){txt=String(txt||'');const R=re=>re.test(txt);
+ if(n===4){if(R(/اتزان|مكعب|درجتا حرارة|بين جسمين|تلامس جسمين|تتساوى درجتا/))return 'd4';
+  if(R(/إشعاع|الإشعاع|الشمس|تحت الحمراء|إلينا|لامع|فضى|فضية|أسود|السوداء|قاتم|معتم|الفراغ|الثعابين|ثعبان|كاميرا/))return 'd3';
+  if(R(/حمل|الحمل|تيارات|نسيم|الفريزر|النسر|الغلاية|الفرن|أرضية|الموائع|السوائل والغازات|الهواء الساخن|يرتفع/))return 'd2';
+  return 'd1';}
+ if(n===5){if(R(/الصيغة الكيميائية|الرمز الكيميائى/))return 'e3';
+  if(R(/راسب|غاز|تصاعد|اللون|لون|ضوء|حرارة|فقاعات|دليل|يُستدل|يدل|يختفى|ماغنسيوم|خارصين|شريط|الألعاب|قناع|الماسك|تسخين|فوران|بالون|ماء الجير|عكر/))return 'e2';
+  return 'e1';}
+ if(n===6){if(R(/بقاء|لافوازييه|الكتلة|كتلة|الكتل|دورق مغلق/))return 'f2';
+  if(R(/معامل|معاملات|الموزونة|موزونة|وزن|متزنة|الأعداد التحتية|أمام الصيغ|ذرات|الذرات/))return 'f3';
+  return 'f1';}
+ if(R(/يود|اليود|بندكت|بيوريت|سودان|كشف|كاشف|عينة|لونًا|يتحول لون|يتغير لون|لون محلول/))return 'g4';
+ if(R(/بروتين|البروتين|أمينية|إنزيم|الإنزيم|الأجسام المضادة|مكملات|صويا|زلال/))return 'g3';
+ if(R(/دهون|الدهون|كوليسترول|الزبد|زيت|مكسرات|سلمون|الشرايين/))return 'g2';
+ return 'g1';}
+function build(){const B=[];
+ [4,5,6,7].forEach(n=>{
+  (quizzes[n]||[]).forEach((x,i)=>{const t=tpc(n,x.q);B.push({id:'q'+n+'_'+i,k:'mcq',l:n,t,s:'اختر الإجابة',src:'الكتاب',q:x.q,o:x.opts,a:x.correct,w:aw(t,n,x.opts[x.correct])});});
+  (weeklyQuizzes[n]||[]).forEach((x,i)=>{const t=tpc(n,x.q);B.push({id:'w'+n+'_'+i,k:'mcq',l:n,t,s:'اختر الإجابة',src:'التقويمات',q:x.q,o:x.opts,a:x.correct,w:aw(t,n,x.opts[x.correct])});});
+  (reasonCards[n]||[]).forEach((x,i)=>{B.push({id:'c'+n+'_'+i,k:'card',l:n,t:tpc(n,x.q+' '+x.a),s:'علّل',src:'الكتاب',q:x.q,w:x.a});});
+ });
+ const U=unit1Questions;
+ U.a.slice(15).forEach((x,i)=>{const t=tpc(4,x[0]);B.push({id:'ua'+(15+i),k:'mcq',l:4,t,s:'اختر الإجابة',src:'التقويمات',q:x[0],o:x[1],a:x[2],w:aw(t,4,x[1][x[2]])});});
+ U.b.slice(9).forEach((x,i)=>{const t=tpc(4,x[0]);B.push({id:'ub'+(9+i),k:'tf',l:4,t,src:'التقويمات',q:x[0],a:x[1]===0,w:'العبارة '+(x[1]===0?'صحيحة':'خاطئة')+'. راجع محور «'+TOP[t][0]+'».'});});
+ [6,7,8,9].forEach(i=>{const x=U.c[i],t=tpc(4,x[0]);B.push({id:'uc'+i,k:'mcq',l:4,t,s:'المصطلح العلمى',src:'التقويمات',q:x[0],o:x[1],a:x[2],w:aw(t,4,x[1][x[2]])});});
+ (window.GM_Q||[]).forEach((q,i)=>{if(q.l>=4&&q.l<=7)B.push({id:'g'+i,k:'mcq',l:q.l,t:tpc(q.l,q.c+' '+q.q),s:'مشكلة حياتية',src:'مشكلات',e:q.e,q:q.q,o:q.o,a:0,w:q.w,x:q.x,h:'🔎 المفهوم المطلوب: '+q.c});});
+ NEW.forEach((x,i)=>{const o=Object.assign({id:'n'+i,src:'تدريبات'},x);if(o.k==='mcq'){o.a=0;}B.push(o);});
+ B.forEach(b=>{if(!b.h)b.h='راجع محور «'+TOP[b.t][0]+'» فى الدرس '+b.l+'.';});
+ BANK=B;BY={};B.forEach(b=>BY[b.id]=b);}
+function load(){try{S=JSON.parse(localStorage.getItem('rv2-s')||'null');}catch(e){S=null;}
+ S=Object.assign({b:{},n:{},c:{},wr:{},xp:0,bd:{},ex:[],dy:[],st:0,fx:0},S||{});try{MUTE=localStorage.getItem('rv2-mute')==='1';}catch(e){}}
+function save(){try{localStorage.setItem('rv2-s',JSON.stringify(S));}catch(e){}}
+let AC=null;function tn(f,d,ty,v,o){if(MUTE)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+(o||0),os=AC.createOscillator(),g=AC.createGain();os.type=ty||'triangle';os.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(AC.destination);os.start(t);os.stop(t+d+.05);}catch(e){}}
+const sf={ok:()=>[523,659,784,1047].forEach((f,i)=>tn(f,.14,'triangle',.16,i*.07)),no:()=>{tn(200,.28,'sawtooth',.12);tn(150,.3,'sawtooth',.12,.12);},bd:()=>[784,988,1175,1568].forEach((f,i)=>tn(f,.2,'square',.07,i*.1)),ck:()=>tn(660,.06,'square',.05)};
+function toast(m){const d=document.createElement('div');d.className='rv-toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}
+function tstats(){const r={};Object.keys(TOP).forEach(t=>r[t]={tot:0,seen:0,m:0,p:0});BANK.forEach(it=>{const s=r[it.t];s.tot++;if(S.n[it.id])s.seen++;const b=S.b[it.id];s.m+=b===undefined?0:MV[b];});Object.values(r).forEach(s=>s.p=s.tot?Math.round(s.m/s.tot*100):0);return r;}
+function stat(s){if(s.seen/s.tot<.25)return['🌱','لم يبدأ بعد','#8FA3AA'];if(s.p<45)return['🔴','يحتاج تركيزًا','#D64545'];if(s.p<75)return['🟡','جيد ويحتاج تكرارًا','#E8A93F'];return['🟢','متقن','#2E9B6B'];}
+function ready(r){const v=Object.values(r);return Math.round(v.reduce((a,s)=>a+s.p,0)/v.length);}
+const BD=[['first','🎯','أول جولة','أنهِ أول جولة مراجعة'],['s10','🔥','سلسلة 10','10 إجابات صحيحة متتالية'],['perf','💯','جولة بلا أخطاء','جولة من 8 أسئلة فأكثر بلا خطأ'],['hunt','🏹','قنّاص الأخطاء','أتقن 5 أسئلة كنت تخطئ فيها'],['m4','🥇','متقن الدرس 4','كل محاوره 75% فأكثر'],['m5','🥇','متقن الدرس 5','كل محاوره 75% فأكثر'],['m6','🥇','متقن الدرس 6','كل محاوره 75% فأكثر'],['m7','🥇','متقن الدرس 7','كل محاوره 75% فأكثر'],['e80','📝','ناجح بتفوق','80% فى محاكاة الاختبار'],['e95','🏆','عبقرى الاختبار','95% فى محاكاة الاختبار'],['rdy','🚀','جاهز للاختبار','جاهزية 80% فأكثر'],['d3','📅','مواظب','مراجعة فى 3 أيام مختلفة']];
+function award(id){if(S.bd[id])return;S.bd[id]=1;const b=BD.find(x=>x[0]===id);sf.bd();toast('🎖️ شارة جديدة: '+b[2]);}
+function chkBadges(){const r=tstats();[4,5,6,7].forEach(l=>{const ts=Object.keys(TOP).filter(t=>TOP[t][1]===l);if(ts.every(t=>r[t].p>=75))award('m'+l);});if(ready(r)>=80)award('rdy');if(S.st>=10)award('s10');if(S.fx>=5)award('hunt');if(S.dy.length>=3)award('d3');}
+function lvl(){const l=Math.floor(S.xp/150)+1,T=['مبتدئ 🌱','مستكشف 🔍','محلل 🧪','خبير ⚡','عبقرى 👑'];return[l,T[Math.min(T.length-1,l-1)],S.xp%150];}
+/* ===== HUB ===== */
+function hub(){clearInterval(tmr);ses=null;const r=tstats(),rd=ready(r),lv=lvl();const fixN=BANK.filter(i=>S.n[i.id]&&S.b[i.id]<=1).length;
+ let h=`<div class="rv-head"><div class="rv-ring" style="--p:${rd}%"><b>${rd}%<small>الجاهزية</small></b></div><div class="rv-hinfo"><h2>📚 مركز مراجعة الشهر الثانى</h2><p>الدروس 4 إلى 7: طرق انتقال الحرارة، التفاعلات الكيميائية، المعادلة الكيميائية، كيمياء التغذية. ${BANK.length} سؤالًا من الكتاب والتقويمات وبنك المشكلات بأساليب متنوعة.</p><div style="font-size:12px;margin-top:6px;font-weight:800">المستوى ${lv[0]} · ${lv[1]} · ⭐ ${S.xp} نقطة</div><div class="rv-xpbar"><div style="width:${lv[2]/150*100}%"></div></div></div></div>
+ <div class="rv-chips"><span style="font-size:12px;font-weight:800;align-self:center">نطاق التدريب:</span>${[[0,'كل الدروس'],[4,'الدرس 4'],[5,'الدرس 5'],[6,'الدرس 6'],[7,'الدرس 7']].map(x=>`<button class="rv-chip ${F===x[0]?'on':''}" onclick="r2F(${x[0]})">${x[1]}</button>`).join('')}<button class="rv-chip" onclick="r2Mute()">${MUTE?'🔇 الصوت متوقف':'🔊 الصوت يعمل'}</button></div>
+ <div class="rv-modes">
+ <button class="rv-mode" style="background:linear-gradient(135deg,#7B4FA0,#5B3A82)" onclick="r2Start('smart')"><span class="mi">🎯</span><div><b>تدريب ذكى (10 أسئلة)</b><span>أسئلة متنوعة تركز على ما لم تتقنه وتعيد ما أخطأت فيه</span></div></button>
+ <button class="rv-mode" style="background:linear-gradient(135deg,#D64545,#C64A19)" onclick="r2Start('fix')" ${fixN?'':'disabled'}><span class="mi">🩹</span><div><b>علاج الأخطاء (${fixN})</b><span>أسئلة أخطأت فيها أو لم تثبت بعد</span></div></button>
+ <button class="rv-mode" style="background:linear-gradient(135deg,#0E5C7A,#146E86)" onclick="r2Start('exam')"><span class="mi">⏱️</span><div><b>محاكاة الاختبار الشهرى</b><span>25 سؤالًا خلال 30 دقيقة بلا تلميحات، وتقرير تفصيلى</span></div></button>
+ <button class="rv-mode" style="background:linear-gradient(135deg,#2E9B6B,#14663F)" onclick="r2Start('cards')"><span class="mi">🃏</span><div><b>بطاقات «علّل»</b><span>اقرأ، تذكّر التفسير، ثم قيّم نفسك</span></div></button></div>
+ <div class="rv-sec">🗺️ خريطة الإتقان</div>`;
+ [4,5,6,7].forEach(l=>{h+=`<div class="rv-lhead"><span>${LN[l]}</span><button onclick="showView('lesson${l}')">📖 افتح الدرس</button></div>`;
+  Object.keys(TOP).filter(t=>TOP[t][1]===l).forEach(t=>{const s=r[t],st=stat(s);h+=`<div class="rv-top"><div class="nm">${st[0]} ${TOP[t][0]}<i>${st[1]} · جربت ${s.seen} من ${s.tot} سؤالًا</i><div class="rv-bar"><div style="width:${s.p}%;background:${st[2]}"></div></div></div><b style="font-family:'JetBrains Mono';font-size:13px;color:${st[2]}">${s.p}%</b><button class="go" onclick="r2Start('topic','${t}')">تدرب</button></div>`;});});
+ const att=Object.keys(r).filter(t=>r[t].seen>0&&r[t].p<75).sort((a,b)=>r[a].p-r[b].p).slice(0,3),nw=Object.keys(r).filter(t=>r[t].seen/r[t].tot<.25);
+ h+=`<div class="rv-sec">📌 ما الذى يحتاج مراجعة؟</div><div class="rv-weak">`+(att.length?'<b>أضعف محاورك الآن:</b><br>'+att.map(t=>`• ${TOP[t][0]} (${r[t].p}%) — <a href="#" onclick="r2Start('topic','${t}');return false" style="color:var(--flame-dark);font-weight:800">تدرب عليه</a>`).join('<br>'):'لا توجد محاور ضعيفة ظاهرة حاليًا.')+(nw.length?'<br><br><b>لم تبدأها بعد:</b> '+nw.map(t=>TOP[t][0]).join('، '):'')+`</div>`;
+ h+=`<div class="rv-sec">🏅 إنجازاتك</div><div class="rv-bds">${BD.map(b=>`<div class="rv-bd ${S.bd[b[0]]?'':'lock'}"><div class="bi">${b[1]}</div><b>${b[2]}</b>${b[3]}</div>`).join('')}</div>`;
+ if(S.ex.length)h+=`<div class="rv-sec">📝 محاكاتك السابقة</div><div class="rv-wl">${S.ex.slice(-5).reverse().map(e=>`${e.d}: <b>${e.s}/${e.t}</b> (${e.p}%)`).join('<br>')}</div>`;
+ $('r2Root').innerHTML=h;}
+/* ===== SESSIONS ===== */
+function wsample(pool,n){const res=[],P=pool.slice();while(res.length<n&&P.length){const w=P.map(it=>{const b=S.b[it.id];return b===undefined?5:[8,5,3,1.5,.6][b];});let tot=w.reduce((a,b)=>a+b,0),x=Math.random()*tot,i=0;for(;i<P.length-1;i++){x-=w[i];if(x<=0)break;}res.push(P.splice(i,1)[0]);}return res;}
+function start(mode,t){let ids=[],pool=BANK.filter(i=>!F||i.l===F);
+ if(mode==='smart'){let sel=wsample(pool.filter(i=>i.k!=='card'),10);if(!sel.some(i=>i.k==='order'||i.k==='match')){const e=shuf(pool.filter(i=>i.k==='order'||i.k==='match'))[0];if(e)sel[sel.length-1]=e;}ids=sel.map(i=>i.id);}
+ else if(mode==='fix')ids=shuf(BANK.filter(i=>S.n[i.id]&&S.b[i.id]<=1)).slice(0,12).map(i=>i.id);
+ else if(mode==='topic')ids=wsample(BANK.filter(i=>i.t===t&&i.k!=='card'),8).map(i=>i.id);
+ else if(mode==='cards')ids=shuf(BANK.filter(i=>i.k==='card'&&(!F||i.l===F))).map(i=>i.id);
+ else if(mode==='again')ids=t;
+ else if(mode==='exam'){const std=BANK.filter(i=>i.k==='mcq'||i.k==='tf'),fan=BANK.filter(i=>i.k==='order'||i.k==='match'),cnt={4:5,5:6,6:5,7:6};[4,5,6,7].forEach(l=>{ids=ids.concat(shuf(std.filter(i=>i.l===l)).slice(0,cnt[l]).map(i=>i.id));});ids=ids.concat(shuf(fan).slice(0,3).map(i=>i.id));ids=shuf(ids);}
+ if(!ids.length){toast('لا توجد أسئلة مناسبة الآن');return;}
+ ses={mode,q:ids.map(id=>({id,rt:false})),i:0,ok:0,tot:0,wrong:[],st:0,xp:0,tp:{},exam:mode==='exam',tl:1800};
+ const d=new Date().toISOString().slice(0,10);if(!S.dy.includes(d)){S.dy.push(d);save();}
+ if(ses.exam){clearInterval(tmr);tmr=setInterval(()=>{ses.tl--;const e=$('r2Timer');if(e)e.textContent=Math.floor(ses.tl/60)+':'+String(ses.tl%60).padStart(2,'0');if(ses.tl<=0){clearInterval(tmr);finish();}},1000);}
+ show();}
+function show(){if(ses.i>=ses.q.length)return finish();const e=ses.q[ses.i],it=BY[e.id];cur={it,e,hint:0,done:false};
+ const pr=Math.round(ses.i/ses.q.length*100);
+ let h=`<div class="rv-card"><div class="rv-top2"><span class="rv-pill">${ses.i+1}/${ses.q.length}</span>${ses.exam?`<span class="rv-pill" id="r2Timer">${Math.floor(ses.tl/60)}:${String(ses.tl%60).padStart(2,'0')}</span>`:`<span class="rv-pill">🔥 ${ses.st}</span><span class="rv-pill">⭐ ${S.xp}</span>`}<button class="rv-btn alt" style="padding:6px 12px" onclick="r2Quit()">إنهاء</button></div><div class="rv-prog"><div style="width:${pr}%"></div></div>
+ <span class="rv-style ${it.src==='التقويمات'?'t2':''}">${{mcq:it.s||'اختر الإجابة',tf:'صح أم خطأ',order:'رتّب',match:'طابق',card:'علّل'}[it.k]} · ${it.src}${e.rt?' · 🔁 إعادة':''}</span>
+ <div class="rv-qt">${it.e?it.e+' ':''}${it.q}</div><div id="r2Body"></div>`;
+ h+=`<div class="rv-hint" id="r2Hint"></div><div class="rv-fb" id="r2Fb"></div><div class="rv-tools" id="r2Tools"></div></div>`;
+ $('r2Root').innerHTML=h;body();tools();window.scrollTo({top:0,behavior:'smooth'});}
+function tools(){let t='';if(!ses.exam&&!cur.done&&cur.it.k!=='card'){t+=`<button class="rv-btn alt" onclick="r2Hint(1)">💡 تلميح (-3)</button>`;if(cur.it.k==='mcq')t+=`<button class="rv-btn alt" onclick="r2Hint(2)">✂️ احذف خيارين (-5)</button>`;}$('r2Tools').innerHTML=t;}
+function body(){const it=cur.it;let b='';
+ if(it.k==='mcq'){cur.ord=shuf(it.o.map((_,i)=>i));b=`<div class="rv-opts">${cur.ord.map((oi,d)=>`<button class="rv-opt" onclick="r2Mcq(${d})">${it.o[oi]}</button>`).join('')}</div>`;}
+ else if(it.k==='tf')b=`<div class="rv-tf"><button class="rv-opt" onclick="r2Tf(true)">✅ صحيحة</button><button class="rv-opt" onclick="r2Tf(false)">❌ خاطئة</button></div>`;
+ else if(it.k==='order'){cur.pool=shuf(it.it.map((_,i)=>i));cur.seq=[];b=`<div class="rv-seq" id="r2Seq"></div><div class="rv-chiprow" id="r2Pool"></div><div class="rv-tools"><button class="rv-btn alt" onclick="r2Undo()">↩️ تراجع</button><button class="rv-btn ok" id="r2Chk" onclick="r2OrdChk()">تحقق</button></div>`;}
+ else if(it.k==='match'){cur.R=shuf(it.p.map((_,i)=>i));cur.sl=null;cur.dn={};cur.mis=0;b=`<div class="rv-mt"><div>${it.p.map((p,i)=>`<div class="m" id="mL${i}" onclick="r2ML(${i})">${p[0]}</div>`).join('<div style="height:8px"></div>')}</div><div>${cur.R.map(ri=>`<div class="m" id="mR${ri}" onclick="r2MR(${ri})">${it.p[ri][1]}</div>`).join('<div style="height:8px"></div>')}</div></div>`;}
+ else if(it.k==='card')b=`<div class="rv-flip" id="r2Flip">${it.w}</div><div class="rv-tools" id="r2Ct"><button class="rv-btn go" onclick="r2Flip()">👁️ اعرض التفسير</button></div>`;
+ $('r2Body').innerHTML=b;if(it.k==='order')ordR();}
+function ordR(){const it=cur.it;$('r2Seq').innerHTML=cur.seq.length?cur.seq.map(i=>`<div class="it">${it.it[i]}</div>`).join(''):'<span style="font-size:12px;color:var(--ink-soft)">اضغط العناصر بالترتيب الصحيح...</span>';$('r2Pool').innerHTML=cur.pool.map(i=>`<button class="rv-ch ${cur.seq.includes(i)?'used':''}" onclick="r2Ord(${i})">${it.it[i]}</button>`).join('');}
+function hint(n){if(cur.done||ses.exam)return;const it=cur.it;cur.hint+=n===1?1:1;
+ if(n===1){const e=$('r2Hint');e.textContent='💡 '+it.h;e.classList.add('show');}
+ else{const bs=[...document.querySelectorAll('#r2Body .rv-opt')];const wr=shuf(bs.map((_,d)=>d).filter(d=>cur.ord[d]!==it.a)).slice(0,2);wr.forEach(d=>bs[d].classList.add('gone'));}
+ S.xp=Math.max(0,S.xp-(n===1?3:5));ses.xp-=(n===1?3:5);save();}
+function fin(ok,detail){if(cur.done)return;cur.done=true;const it=cur.it,id=it.id;ses.tot++;const t=ses.tp[it.t]=ses.tp[it.t]||{o:0,n:0};t.n++;
+ S.n[id]=(S.n[id]||0)+1;let gain=0;const hn=cur.hint,b=S.b[id];
+ if(ok){ses.ok++;t.o++;ses.st++;S.st=Math.max(S.st,ses.st);S.c[id]=(S.c[id]||0)+1;if(hn===0)S.b[id]=b===undefined?2:Math.min(4,b+1);else if(b===undefined)S.b[id]=1;
+  gain=cur.e.rt?5:10+Math.min(ses.st,5)*2;if(hn)gain=Math.max(3,Math.round(gain/2));if(S.wr[id]&&S.b[id]>=3){S.fx++;delete S.wr[id];}sf.ok();}
+ else{ses.st=0;S.b[id]=0;S.wr[id]=1;ses.wrong.push(id);sf.no();if(!ses.exam&&!cur.e.rt){ses.q.push({id,rt:true});}}
+ if(ses.exam)gain=ok?10:0;S.xp+=gain;ses.xp+=gain;save();
+ if(ses.exam){ses.i++;setTimeout(show,250);return;}
+ const fb=$('r2Fb');let ans='';if(it.k==='mcq')ans='الإجابة الصحيحة: <b>'+it.o[it.a]+'</b><br>';else if(it.k==='tf')ans='العبارة <b>'+(it.a?'صحيحة':'خاطئة')+'</b><br>';
+ fb.className='rv-fb show '+(ok?'g':'r');fb.innerHTML=(ok?'<b>✅ أحسنت! +'+gain+' نقطة</b>'+(ses.st>=3?' 🔥 سلسلة '+ses.st:''):'<b>❌ لم تُصب هذه المرة'+(detail?' — '+detail:'')+'</b>')+'<br>'+ans+'📘 '+(it.w||'')+(!ok&&it.x?'<div class="mis">🧠 <b>تصحيح الفكرة الخاطئة:</b> '+it.x+'</div>':'')+(!ok&&!cur.e.rt?'<div class="mis">🔁 سنعيد هذا السؤال فى نهاية الجولة لتثبيته.</div>':'')+(ok&&cur.e.rt?'<div class="mis">🎯 رائع! أصلحت خطأك السابق.</div>':'');
+ $('r2Tools').innerHTML='<button class="rv-btn go" onclick="r2Next()">'+(ses.i>=ses.q.length-1?'عرض النتيجة 🏁':'التالى ➜')+'</button>';chkBadges();save();}
+function finish(){clearInterval(tmr);if(!ses)return;const tot=ses.tot,ok=ses.ok;const un=ses.q.length-ses.i;if(ses.exam)ses.wrong.length;
+ const base=ses.exam?ses.q.length:Math.max(ses.q.filter(q=>!q.rt).length,1);const p=Math.round(ok/Math.max(ses.exam?ses.q.length:tot,1)*100);
+ award('first');if(!ses.exam&&tot>=8&&ses.wrong.length===0)award('perf');
+ if(ses.exam){const d=new Date().toLocaleDateString('ar-EG');S.ex.push({d,s:ok,t:ses.q.length,p});S.ex=S.ex.slice(-10);if(p>=80)award('e80');if(p>=95)award('e95');}
+ chkBadges();save();
+ const gr=p>=90?['🏆','ممتاز — مستواك رائع!','#2E9B6B']:p>=80?['🌟','جيد جدًا','#2E9B6B']:p>=65?['👍','جيد — راجع نقاط الضعف','#E8A93F']:['📖','تحتاج مزيدًا من المراجعة','#D64545'];
+ const tp=Object.keys(ses.tp).map(t=>[t,ses.tp[t]]).sort((a,b)=>a[1].o/a[1].n-b[1].o/b[1].n);
+ const wk=ses.wrong.filter((v,i,a)=>a.indexOf(v)===i);
+ let h=`<div class="rv-card rv-res"><div style="font-size:50px">${gr[0]}</div><div class="sc">${ok}/${ses.exam?ses.q.length:tot}</div><div class="gr" style="color:${gr[2]}">${p}% — ${gr[1]}</div><div class="rv-pill" style="display:inline-block">⭐ ${ses.xp>=0?'+':''}${ses.xp} نقطة فى هذه الجولة</div>
+ <div class="rv-wl" style="text-align:right"><b>أداؤك حسب المحور:</b><br>${tp.map(x=>{const q=Math.round(x[1].o/x[1].n*100);return (q>=75?'🟢':q>=45?'🟡':'🔴')+' '+TOP[x[0]][0]+': '+x[1].o+'/'+x[1].n}).join('<br>')||'—'}</div>`;
+ if(wk.length)h+=`<div class="rv-wl" style="text-align:right"><b>أسئلة أخطأت فيها (${wk.length}):</b><br>${wk.map(id=>{const it=BY[id];return '• '+it.q.slice(0,90)+(it.q.length>90?'…':'')+'<br><span style="color:var(--deep-dark)">↳ '+(it.k==='mcq'?it.o[it.a]:it.k==='tf'?(it.a?'صحيحة':'خاطئة'):(it.w||'')).toString().slice(0,110)+'</span>'}).join('<br>')}</div>`;
+ h+=`<div class="rv-tools" style="justify-content:center;margin-top:14px">${wk.length?`<button class="rv-btn go" onclick="r2Again()">🩹 أعد أسئلة أخطائى</button>`:''}<button class="rv-btn" onclick="r2Start('smart')">🎯 جولة جديدة</button><button class="rv-btn alt" onclick="r2Hub()">المركز</button></div></div>`;
+ ses.last=wk;$('r2Root').innerHTML=h;if(p>=80)tn(1047,.3,'triangle',.15,.1);window.scrollTo({top:0,behavior:'smooth'});}
+/* ===== handlers ===== */
+Object.assign(window,{r2Hub:hub,r2F:v=>{F=v;hub();},r2Mute:()=>{MUTE=!MUTE;try{localStorage.setItem('rv2-mute',MUTE?'1':'0');}catch(e){}hub();},r2Start:(m,t)=>{sf.ck();start(m,t);},r2Quit:()=>{if(ses&&ses.tot>0)finish();else hub();},r2Next:()=>{sf.ck();ses.i++;show();},r2Again:()=>{const ids=ses.last;start('again',ids.map(id=>({id,rt:false})).map(x=>x.id));},r2Hint:hint,
+ r2Mcq:d=>{if(cur.done)return;const it=cur.it,bs=[...document.querySelectorAll('#r2Body .rv-opt')],oi=cur.ord[d],ok=oi===it.a;bs.forEach((b,i)=>{b.disabled=true;if(!ses.exam){if(cur.ord[i]===it.a)b.classList.add('ok');else if(i===d)b.classList.add('no');}else if(i===d)b.classList.add('sel');});fin(ok);},
+ r2Tf:v=>{if(cur.done)return;const it=cur.it,bs=[...document.querySelectorAll('#r2Body .rv-opt')];bs.forEach((b,i)=>{b.disabled=true;const val=i===0;if(!ses.exam){if(val===it.a)b.classList.add('ok');else if(val===v)b.classList.add('no');}else if(val===v)b.classList.add('sel');});fin(v===it.a);},
+ r2Ord:i=>{if(cur.done||cur.seq.includes(i))return;sf.ck();cur.seq.push(i);ordR();},r2Undo:()=>{if(cur.done)return;cur.seq.pop();ordR();},
+ r2OrdChk:()=>{if(cur.done)return;const it=cur.it;if(cur.seq.length<it.it.length){toast('رتّب كل العناصر أولًا');return;}const ok=cur.seq.every((v,i)=>v===i);const el=[...document.querySelectorAll('#r2Seq .it')];if(!ses.exam)el.forEach((e,i)=>e.classList.add(cur.seq[i]===i?'ok':'no'));
+  if(!ok&&!ses.exam){$('r2Seq').insertAdjacentHTML('afterend','<div class="rv-wl"><b>الترتيب الصحيح:</b><br>'+it.it.map((x,i)=>(i+1)+'. '+x).join('<br>')+'</div>');}fin(ok);},
+ r2ML:i=>{if(cur.done||cur.dn[i]!==undefined)return;sf.ck();if(cur.sl!==null)$('mL'+cur.sl).classList.remove('sel');cur.sl=i;$('mL'+i).classList.add('sel');},
+ r2MR:r=>{if(cur.done||cur.sl===null)return;const l=cur.sl;if(Object.values(cur.dn).includes(r))return;if(l===r){cur.dn[l]=r;$('mL'+l).className='m ok';$('mR'+r).className='m ok';sf.ok();cur.sl=null;if(Object.keys(cur.dn).length===cur.it.p.length)fin(cur.mis===0,cur.mis?cur.mis+' محاولة خاطئة':'');}
+  else{cur.mis++;const a=$('mL'+l),b=$('mR'+r);a.classList.add('bad');b.classList.add('bad');tn(180,.2,'sawtooth',.1);setTimeout(()=>{a.classList.remove('bad','sel');b.classList.remove('bad');},320);cur.sl=null;}},
+ r2Flip:()=>{$('r2Flip').classList.add('show');$('r2Ct').innerHTML='<button class="rv-btn ok" onclick="r2Grade(true)">✅ عرفتها</button><button class="rv-btn" style="background:var(--red)" onclick="r2Grade(false)">🔁 لم أعرفها</button>';},
+ r2Grade:v=>{fin(v);}});
+function open(){if(!BANK.length){load();build();}hub();}
+const _sv=window.showView;window.showView=function(id){if(id!=='review2'){clearInterval(tmr);}_sv(id);if(id==='review2')open();};
+window.RV2={cur:()=>cur,ses:()=>ses,build:()=>{load();build();return BANK;},tstats:()=>tstats(),ready:()=>ready(tstats()),TOP};
+})();
 </script>
 <script>
 (function(){
