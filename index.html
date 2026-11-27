@@ -935,6 +935,11 @@
       <div><h3>مركز مراجعة الاختبار الشهرى الثانى</h3><p>الدروس 4 إلى 7 · من طرق انتقال الحرارة حتى كيمياء التغذية، بنفس أسلوب مراجعة الشهر الأول</p></div>
       <span class="gb-cta">ابدأ المراجعة ▶</span>
     </div>
+    <div class="game-banner rv-banner" onclick="showView('exam')">
+      <span class="gb-ic">📝</span>
+      <div><h3>نموذج امتحان رسمى</h3><p>4 أسئلة × 6 درجات · موضوعى ومقالى · بتوزيع المستويات المعرفية · مع مفتاح التصحيح</p></div>
+      <span class="gb-cta">أنشئ نموذجًا ▶</span>
+    </div>
     <div class="game-banner rv-banner" onclick="showView('placement')">
       <span class="gb-ic">🎯</span>
       <div><h3>اختبار تحديد المستوى</h3><p>اختر درسًا أو أكثر وسيختار التطبيق أسئلة عشوائية تقيس مستوى الطالب وتحدد ما يحتاج مراجعة</p></div>
@@ -2167,6 +2172,11 @@
     <div class="rv-wrap" id="rvRoot"></div>
   </div>
 
+  <!-- ============ OFFICIAL EXAM MODEL VIEW ============ -->
+  <div class="lesson-view" id="view-exam">
+    <button class="back-btn" onclick="showView('units')">→ رجوع للوحدات</button>
+    <div class="pl-wrap" id="exRoot"></div>
+  </div>
   <!-- ============ PLACEMENT VIEW ============ -->
   <div class="lesson-view" id="view-placement">
     <button class="back-btn" onclick="showView('units')">→ رجوع للوحدات</button>
@@ -5826,7 +5836,6 @@ function build(){const B=[];
  U.a.slice(0,15).forEach((x,i)=>{const t=UA[i];B.push({id:'ua'+i,k:'mcq',l:TOP[t][1],t,s:'اختر الإجابة',src:'التقويمات',q:x[0],o:x[1],a:x[2],w:aw(t,TOP[t][1],x[1][x[2]])});});
  U.b.slice(0,9).forEach((x,i)=>{const t=UB[i];B.push({id:'ub'+i,k:'tf',l:TOP[t][1],t,src:'التقويمات',q:x[0],a:x[1]===0,w:'العبارة '+(x[1]===0?'صحيحة':'خاطئة')+'. راجع محور «'+TOP[t][0]+'».'});});
  Object.keys(UC).forEach(i=>{const x=U.c[i],t=UC[i];B.push({id:'uc'+i,k:'mcq',l:TOP[t][1],t,s:'المصطلح العلمى',src:'التقويمات',q:x[0],o:x[1],a:x[2],w:aw(t,TOP[t][1],x[1][x[2]])});});
- (window.GM_Q||[]).forEach((q,i)=>{if(q.l<=3)B.push({id:'g'+i,k:'mcq',l:q.l,t:gT(q),s:'مشكلة حياتية',src:'مشكلات',e:q.e,q:q.q,o:q.o,a:0,w:q.w,x:q.x,h:'🔎 المفهوم المطلوب: '+q.c});});
  NEW.forEach((x,i)=>{const o=Object.assign({id:'n'+i,src:x.s==='من أسئلة الكتاب'?'الكتاب':'تدريبات'},x);if(o.k==='mcq'){o.a=0;}B.push(o);});
  B.forEach(b=>{if(!b.h)b.h='راجع محور «'+TOP[b.t][0]+'» فى الدرس '+b.l+'.';});
  BANK=B;BY={};B.forEach(b=>BY[b.id]=b);}
@@ -5845,7 +5854,7 @@ function chkBadges(){const r=tstats();[1,2,3].forEach(l=>{const ts=Object.keys(T
 function lvl(){const l=Math.floor(S.xp/150)+1,T=['مبتدئ 🌱','مستكشف 🔍','محلل 🧪','خبير ⚡','عبقرى 👑'];return[l,T[Math.min(T.length-1,l-1)],S.xp%150];}
 /* ===== HUB ===== */
 function hub(){clearInterval(tmr);ses=null;const r=tstats(),rd=ready(r),lv=lvl();const fixN=BANK.filter(i=>S.n[i.id]&&S.b[i.id]<=1).length;
- let h=`<div class="rv-head"><div class="rv-ring" style="--p:${rd}%"><b>${rd}%<small>الجاهزية</small></b></div><div class="rv-hinfo"><h2>📚 مركز مراجعة الشهر الأول</h2><p>الدروس 1 إلى 3: حالات المادة، تغيُّر حالات المادة، الطاقة الداخلية ودرجة الحرارة. ${BANK.length} سؤالًا من الكتاب والتقويمات وبنك المشكلات بأساليب متنوعة.</p><div style="font-size:12px;margin-top:6px;font-weight:800">المستوى ${lv[0]} · ${lv[1]} · ⭐ ${S.xp} نقطة</div><div class="rv-xpbar"><div style="width:${lv[2]/150*100}%"></div></div></div></div>
+ let h=`<div class="rv-head"><div class="rv-ring" style="--p:${rd}%"><b>${rd}%<small>الجاهزية</small></b></div><div class="rv-hinfo"><h2>📚 مركز مراجعة الشهر الأول</h2><p>الدروس 1 إلى 3: حالات المادة، تغيُّر حالات المادة، الطاقة الداخلية ودرجة الحرارة. ${BANK.length} سؤالًا من الكتاب والتقويمات بأساليب متنوعة.</p><div style="font-size:12px;margin-top:6px;font-weight:800">المستوى ${lv[0]} · ${lv[1]} · ⭐ ${S.xp} نقطة</div><div class="rv-xpbar"><div style="width:${lv[2]/150*100}%"></div></div></div></div>
  <div class="rv-chips"><span style="font-size:12px;font-weight:800;align-self:center">نطاق التدريب:</span>${[[0,'كل الدروس'],[1,'الدرس 1'],[2,'الدرس 2'],[3,'الدرس 3']].map(x=>`<button class="rv-chip ${F===x[0]?'on':''}" onclick="rvF(${x[0]})">${x[1]}</button>`).join('')}<button class="rv-chip" onclick="rvMute()">${MUTE?'🔇 الصوت متوقف':'🔊 الصوت يعمل'}</button></div>
  <div class="rv-modes">
  <button class="rv-mode" style="background:linear-gradient(135deg,#7B4FA0,#5B3A82)" onclick="rvStart('smart')"><span class="mi">🎯</span><div><b>تدريب ذكى (10 أسئلة)</b><span>أسئلة متنوعة تركز على ما لم تتقنه وتعيد ما أخطأت فيه</span></div></button>
@@ -6008,7 +6017,6 @@ function build(){const B=[];
  U.a.slice(15).forEach((x,i)=>{const t=tpc(4,x[0]);B.push({id:'ua'+(15+i),k:'mcq',l:4,t,s:'اختر الإجابة',src:'التقويمات',q:x[0],o:x[1],a:x[2],w:aw(t,4,x[1][x[2]])});});
  U.b.slice(9).forEach((x,i)=>{const t=tpc(4,x[0]);B.push({id:'ub'+(9+i),k:'tf',l:4,t,src:'التقويمات',q:x[0],a:x[1]===0,w:'العبارة '+(x[1]===0?'صحيحة':'خاطئة')+'. راجع محور «'+TOP[t][0]+'».'});});
  [6,7,8,9].forEach(i=>{const x=U.c[i],t=tpc(4,x[0]);B.push({id:'uc'+i,k:'mcq',l:4,t,s:'المصطلح العلمى',src:'التقويمات',q:x[0],o:x[1],a:x[2],w:aw(t,4,x[1][x[2]])});});
- (window.GM_Q||[]).forEach((q,i)=>{if(q.l>=4&&q.l<=7)B.push({id:'g'+i,k:'mcq',l:q.l,t:tpc(q.l,q.c+' '+q.q),s:'مشكلة حياتية',src:'مشكلات',e:q.e,q:q.q,o:q.o,a:0,w:q.w,x:q.x,h:'🔎 المفهوم المطلوب: '+q.c});});
  NEW.forEach((x,i)=>{const o=Object.assign({id:'n'+i,src:'تدريبات'},x);if(o.k==='mcq'){o.a=0;}B.push(o);});
  B.forEach(b=>{if(!b.h)b.h='راجع محور «'+TOP[b.t][0]+'» فى الدرس '+b.l+'.';});
  BANK=B;BY={};B.forEach(b=>BY[b.id]=b);}
@@ -6027,7 +6035,7 @@ function chkBadges(){const r=tstats();[4,5,6,7].forEach(l=>{const ts=Object.keys
 function lvl(){const l=Math.floor(S.xp/150)+1,T=['مبتدئ 🌱','مستكشف 🔍','محلل 🧪','خبير ⚡','عبقرى 👑'];return[l,T[Math.min(T.length-1,l-1)],S.xp%150];}
 /* ===== HUB ===== */
 function hub(){clearInterval(tmr);ses=null;const r=tstats(),rd=ready(r),lv=lvl();const fixN=BANK.filter(i=>S.n[i.id]&&S.b[i.id]<=1).length;
- let h=`<div class="rv-head"><div class="rv-ring" style="--p:${rd}%"><b>${rd}%<small>الجاهزية</small></b></div><div class="rv-hinfo"><h2>📚 مركز مراجعة الشهر الثانى</h2><p>الدروس 4 إلى 7: طرق انتقال الحرارة، التفاعلات الكيميائية، المعادلة الكيميائية، كيمياء التغذية. ${BANK.length} سؤالًا من الكتاب والتقويمات وبنك المشكلات بأساليب متنوعة.</p><div style="font-size:12px;margin-top:6px;font-weight:800">المستوى ${lv[0]} · ${lv[1]} · ⭐ ${S.xp} نقطة</div><div class="rv-xpbar"><div style="width:${lv[2]/150*100}%"></div></div></div></div>
+ let h=`<div class="rv-head"><div class="rv-ring" style="--p:${rd}%"><b>${rd}%<small>الجاهزية</small></b></div><div class="rv-hinfo"><h2>📚 مركز مراجعة الشهر الثانى</h2><p>الدروس 4 إلى 7: طرق انتقال الحرارة، التفاعلات الكيميائية، المعادلة الكيميائية، كيمياء التغذية. ${BANK.length} سؤالًا من الكتاب والتقويمات بأساليب متنوعة.</p><div style="font-size:12px;margin-top:6px;font-weight:800">المستوى ${lv[0]} · ${lv[1]} · ⭐ ${S.xp} نقطة</div><div class="rv-xpbar"><div style="width:${lv[2]/150*100}%"></div></div></div></div>
  <div class="rv-chips"><span style="font-size:12px;font-weight:800;align-self:center">نطاق التدريب:</span>${[[0,'كل الدروس'],[4,'الدرس 4'],[5,'الدرس 5'],[6,'الدرس 6'],[7,'الدرس 7']].map(x=>`<button class="rv-chip ${F===x[0]?'on':''}" onclick="r2F(${x[0]})">${x[1]}</button>`).join('')}<button class="rv-chip" onclick="r2Mute()">${MUTE?'🔇 الصوت متوقف':'🔊 الصوت يعمل'}</button></div>
  <div class="rv-modes">
  <button class="rv-mode" style="background:linear-gradient(135deg,#7B4FA0,#5B3A82)" onclick="r2Start('smart')"><span class="mi">🎯</span><div><b>تدريب ذكى (10 أسئلة)</b><span>أسئلة متنوعة تركز على ما لم تتقنه وتعيد ما أخطأت فيه</span></div></button>
@@ -6361,7 +6369,7 @@ function render(){const L=data(),o=overall(L),nd=needs(L),root=$('rpRoot');if(!r
  if(o.p==null)h+='<div class="rp-note">لم يبدأ الطالب أى اختبار أو مراجعة بعد. اطلب منه البدء باختبارات الدروس ثم مراكز المراجعة.</div>';
  else if(!nd.length)h+='<div class="rp-note">🟢 ممتاز! كل الدروس التى بدأها الطالب عند مستوى الإتقان (75% فأكثر).</div>';
  else nd.forEach(x=>{const s=LS(x.lvl);h+='<div class="rp-need">'+s[0]+' <b>'+esc(x.title)+'</b> — '+x.lvl+'%'+(x.weak.length?'<br>ركّز على: '+esc(x.weak.slice(0,3).join('، ')):'')+(x.wr?'<br>أخطاء تنتظر العلاج: '+x.wr:'')+'</div>';});
- h+='<div class="rp-btns"><button class="rp-btn" onclick="rpCopy()">📋 نسخ التقرير للمشاركة</button><button class="rp-btn alt" onclick="rpPrint()">🖨️ طباعة / PDF</button><button class="rp-btn go" onclick="showView(\'placement\')">🎯 اختبار تحديد المستوى</button></div></div>';
+ h+='<div class="rp-btns"><button class="rp-btn" onclick="rpCopy()">📋 نسخ التقرير للمشاركة</button><button class="rp-btn alt" onclick="rpPrint()">🖨️ طباعة / PDF</button><button class="rp-btn go" onclick="showView(\'placement\')">🎯 اختبار تحديد المستوى</button><button class="rp-btn alt" onclick="showView(\'exam\')">📝 نموذج امتحان</button></div></div>';
  h+='<div class="rp-card"><h3>📚 مستوى كل درس</h3>';
  L.forEach(x=>{const s=LS(x.lvl),bar=(v,c)=>'<div class="rp-bar"><i style="width:'+(v||0)+'%;background:'+c+'"></i></div>';
   const rev=x.n<=7?"showView('"+(x.n<=3?'review':'review2')+"')":null;
@@ -6372,7 +6380,8 @@ function render(){const L=data(),o=overall(L),nd=needs(L),root=$('rpRoot');if(!r
    +(x.unseen.length&&x.r!=null?'<div class="rp-note">🌱 محاور لم تُراجَع: '+esc(x.unseen.slice(0,4).join('، '))+'</div>':'')
    +(x.wr?'<div class="rp-note">❌ أخطاء لم تُعالَج: '+x.wr+'</div>':'')
    +'<div class="rp-btns"><button class="rp-btn alt" onclick="showView(\''+x.id+'\')">افتح الدرس</button>'+(rev?'<button class="rp-btn go" onclick="'+rev+'">ابدأ المراجعة</button>':'')+'</div></div>';});
- h+='</div>'+gen+'<div class="rp-note" style="text-align:center;margin-top:12px">المستوى = متوسط نتيجة اختبارات الدرس وإتقان محاور المراجعة وآخر اختبار تحديد مستوى. الإتقان 75% فأكثر.</div>';
+ let exh='';try{const E=J('ex-hist',[]),e=E[E.length-1];if(e){const pc=k=>e.L[k][1]?Math.round(e.L[k][0]/e.L[k][1]*100):0,nmL={u:'فهم',a:'تطبيق',h:'مستويات عليا'},ws=['u','a','h'].sort((x,y)=>pc(x)-pc(y))[0];exh='<div class="rp-card"><h3>📝 آخر نموذج امتحان رسمى</h3><div class="rp-rt"><span>الدرجة '+e.t+' / 24</span><span>'+Math.round(e.t/24*100)+'%</span></div>'+['u','a','h'].map(k=>'<div class="rp-bl"><span>'+nmL[k]+'</span><span>'+e.L[k][0]+'/'+e.L[k][1]+' · '+pc(k)+'%</span></div><div class="rp-bar"><i style="width:'+pc(k)+'%;background:'+(pc(k)>=75?'#2E9B6B':pc(k)>=50?'#E8A93F':'#D64545')+'"></i></div>').join('')+'<div class="rp-note">'+(pc(ws)<75?'🎯 المستوى المعرفى الأضعف: '+nmL[ws]+'. يُنصح بالتدريب على أسئلته.':'🟢 أداء متوازن عبر المستويات المعرفية.')+'</div></div>';}}catch(x){}
+h+='</div>'+gen+exh+'<div class="rp-note" style="text-align:center;margin-top:12px">المستوى = متوسط نتيجة اختبارات الدرس وإتقان محاور المراجعة وآخر اختبار تحديد مستوى. الإتقان 75% فأكثر.</div>';
  root.innerHTML=h;}
 window.rpName=v=>{try{localStorage.setItem('rp-name',JSON.stringify(v))}catch(e){}};
 window.rpCopy=()=>{const t=textReport();const ok=()=>alert('تم نسخ التقرير. الصقه فى واتساب أو أى رسالة.');
@@ -6425,7 +6434,7 @@ function pool(n){const seen=new Set(),out=[];
  const add=(q,o,c,w)=>{if(!q||!o||seen.has(q))return;seen.add(q);out.push({n,q,o,c,w});};
  (quizzes[n]||[]).forEach(x=>add(x.q,x.opts,x.correct));
  (weeklyQuizzes[n]||[]).forEach(x=>add(x.q,x.opts,x.correct));
- (window.GM_Q||[]).forEach(x=>{if(x.l===n)add(x.q,x.o,0,x.w);});
+ 
  return out;}
 function pick(){const ns=[...sel].sort((a,b)=>a-b),P={};ns.forEach(n=>P[n]=shuf(pool(n)));
  const out=[];let more=true;while(out.length<cnt&&more){more=false;for(const n of ns){if(out.length>=cnt)break;if(P[n].length){out.push(P[n].pop());more=true;}}}
@@ -6462,6 +6471,98 @@ window.plAns=i=>{if(!ses||ses.lock)return;ses.lock=1;const q=ses.qs[ses.i],ok=i=
 window.plNext=()=>{if(!ses)return;ses.lock=0;ses.i++;ses.i>=ses.qs.length?done():show();};
 const _sv=window.showView;window.showView=function(id){_sv(id);if(id==='placement'&&!ses)setup();};
 window.PL={pool,pick:()=>pick(),sel:()=>sel,setSel:a=>{sel=new Set(a)},setCnt:c=>{cnt=c}};
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const st=document.createElement('style');st.textContent='.ex-ta{width:100%;min-height:70px;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit;font-size:13.5px;margin-top:6px;box-sizing:border-box}.ex-key{background:#EEF8F2;border:1px solid #BFE3CF;border-radius:12px;padding:10px;margin-top:8px;font-size:13px;line-height:1.9}.ex-key label{display:block;cursor:pointer}.ex-lv{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--bg);color:var(--deep);margin-inline-start:6px}.ex-it{border-top:1px dashed var(--line);padding:10px 0}.ex-sc{position:sticky;bottom:8px;background:var(--deep);color:#fff;border-radius:16px;padding:12px;margin-top:12px;box-shadow:var(--shadow);font-weight:800}';document.head.appendChild(st);
+const LVN={u:'فهم',a:'تطبيق',h:'مستويات عليا'};
+const ESS=[
+{l:4,lv:'u',q:'اشرح كيف تنتقل الحرارة بالتوصيل فى ملعقة معدنية وُضع أحد طرفيها فى ماء ساخن.',a:'تكتسب جسيمات الطرف الساخن طاقة فتهتز بشدة وتصطدم بجاراتها فتنقل لها الطاقة بالتتابع دون أن تنتقل الجسيمات من أماكنها.',m:['اهتزاز جسيمات الطرف الساخن','نقل الطاقة بالتصادم للجسيمات المجاورة دون انتقال الجسيمات']},
+{l:4,lv:'u',q:'قارن بين التوصيل والحمل من حيث الوسط الذى يحدثان فيه وانتقال الجسيمات.',a:'التوصيل يحدث غالبًا فى المواد الصلبة والجسيمات تهتز فى مواضعها دون انتقال، والحمل يحدث فى الموائع (السوائل والغازات) وتنتقل فيه الجسيمات نفسها حاملة الطاقة.',m:['التوصيل: صلب والجسيمات لا تنتقل','الحمل: موائع والجسيمات تنتقل']},
+{l:4,lv:'a',q:'لماذا تُصنع أوانى الطهى من المعادن بينما تُصنع مقابضها من البلاستيك أو الخشب؟',a:'المعدن موصل جيد للحرارة فتنتقل بسرعة إلى الطعام، والبلاستيك والخشب عازلان فلا ينقلان الحرارة إلى اليد.',m:['المعدن موصل جيد للحرارة','المقبض عازل فلا ينقل الحرارة لليد']},
+{l:4,lv:'a',q:'يوضع المكيف أعلى الغرفة وتوضع المدفأة قرب الأرض. فسّر ذلك.',a:'الهواء البارد أكثر كثافة فيهبط فيبرّد الغرفة من أعلى، والهواء الساخن تقل كثافته فيرتفع ويحل محله البارد فتتكوّن تيارات حمل.',m:['البارد يهبط لكبر كثافته والمكيف أعلى','الساخن يرتفع والمدفأة أسفل فتتكوّن تيارات حمل']},
+{l:4,lv:'h',q:'صمّم تجربة بسيطة لتوضيح أن الأسطح السوداء تمتص الإشعاع الحرارى أكثر من البيضاء، وتوقّع النتيجة.',a:'نضع علبتين متماثلتين إحداهما سوداء والأخرى بيضاء بنفس كمية الماء تحت الشمس لنفس المدة ونقيس درجة الحرارة؛ يرتفع الماء أكثر فى السوداء لأنها تمتص إشعاعًا أكثر.',m:['تصميم سليم: علبتان متماثلتان وتثبيت باقى العوامل','توقع صحيح مع التفسير']},
+{l:4,lv:'h',q:'لماذا لا تصل حرارة الشمس إلى الأرض بالتوصيل أو الحمل؟ وبأى طريقة تصل؟ استنتج.',a:'لأن الفضاء شبه خالٍ من المادة والتوصيل والحمل يحتاجان وسطًا ماديًا، فتصل الحرارة بالإشعاع الذى ينتقل فى الفراغ.',m:['التوصيل والحمل يحتاجان وسطًا ماديًا والفضاء شبه فارغ','تصل بالإشعاع لأنه لا يحتاج وسطًا']},
+{l:5,lv:'u',q:'وضّح الفرق بين التغير الفيزيائى والتغير الكيميائى مع مثال لكل منهما.',a:'الفيزيائى لا تتكون فيه مادة جديدة (ذوبان السكر)، والكيميائى تتكون فيه مواد جديدة بخواص مختلفة (صدأ الحديد).',m:['الفيزيائى: بلا مادة جديدة مع مثال','الكيميائى: مادة جديدة مع مثال']},
+{l:5,lv:'u',q:'اذكر أربعة دلائل على حدوث تفاعل كيميائى.',a:'تكوّن راسب، تصاعد غاز، تغير اللون، انبعاث ضوء أو حرارة.',m:['دليلان صحيحان','دليلان آخران صحيحان']},
+{l:5,lv:'a',q:'عند إضافة الخل إلى صودا الخبز لوحظ فوران. ماذا يدل ذلك؟ وكيف تتأكد من نوع الغاز الناتج؟',a:'يدل على حدوث تفاعل كيميائى لتصاعد غاز. نمرر الغاز فى ماء الجير فيعكّره إذا كان ثانى أكسيد الكربون.',m:['الفوران دليل على تفاعل كيميائى (تصاعد غاز)','ماء الجير يتعكر للكشف عن ثانى أكسيد الكربون']},
+{l:5,lv:'a',q:'اكتب الصيغة الكيميائية لكل من: كلوريد الصوديوم، حمض الهيدروكلوريك، هيدروكسيد الصوديوم، أكسيد الماغنسيوم.',a:'NaCl ، HCl ، NaOH ، MgO',m:['صيغتان صحيحتان','الصيغتان الأخريان صحيحتان']},
+{l:5,lv:'h',q:'قال طالب إن طهى البيضة تغير فيزيائى وقالت زميلته إنه كيميائى. من على صواب؟ ادعم رأيك بالأدلة.',a:'الزميلة؛ فالبيضة المطهية تغير لونها وقوامها وتكوّنت مواد جديدة لا يمكن استرجاع البيضة النيئة منها.',m:['الحكم الصحيح (كيميائى)','دليل: مادة جديدة وتغير اللون والقوام وعدم الرجوع']},
+{l:5,lv:'h',q:'عند وضع لوح خارصين فى محلول كبريتات النحاس الأزرق، فسّر ما يحدث للمحلول وللوح.',a:'يتغير لون المحلول ويزول الأزرق لتكوّن مادة جديدة (كبريتات الخارصين)، ويترسب النحاس البنى على اللوح.',m:['تفسير تغير لون المحلول بتكوّن مادة جديدة','توقع ترسب النحاس على اللوح']},
+{l:6,lv:'u',q:'اذكر نص قانون بقاء الكتلة.',a:'كتلة المتفاعلات تساوى كتلة النواتج؛ فالمادة لا تفنى ولا تستحدث فى التفاعل الكيميائى.',m:['كتلة المتفاعلات = كتلة النواتج','المادة لا تفنى ولا تستحدث']},
+{l:6,lv:'u',q:'ماذا تعنى الرموز (s) ، (g) ، (aq) ، Δ فى المعادلة الكيميائية؟',a:'(s) صلب، (g) غاز، (aq) محلول مائى، Δ تسخين.',m:['معنى رمزين','معنى الرمزين الآخرين']},
+{l:6,lv:'a',q:'زن المعادلة الكيميائية: Mg + O₂ ← MgO',a:'2Mg + O₂ ← 2MgO',m:['حصر الذرات فى الطرفين','المعاملات الصحيحة 2 ، 1 ، 2']},
+{l:6,lv:'a',q:'احترق 24 جم من الماغنسيوم تمامًا مع 16 جم أكسجين. احسب كتلة أكسيد الماغنسيوم الناتج مع ذكر القانون المستخدم.',a:'40 جم بتطبيق قانون بقاء الكتلة: 24 + 16 = 40 جم.',m:['ذكر قانون بقاء الكتلة','الناتج 40 جم']},
+{l:6,lv:'h',q:'سخّن طالب شريط ماغنسيوم فى الهواء فوجد كتلة الناتج أكبر من كتلة الشريط. هل يخالف ذلك قانون بقاء الكتلة؟ فسّر.',a:'لا يخالف؛ لأن الماغنسيوم اتحد مع أكسجين الهواء فكتلة الناتج = كتلة الماغنسيوم + كتلة الأكسجين المتحد معه.',m:['لا يخالف القانون','التفسير باتحاد الأكسجين وزيادة الكتلة بمقداره']},
+{l:6,lv:'h',q:'المعادلة H₂ + O₂ ← H₂O غير موزونة. اقترح طريقة لوزنها ووضّح لماذا لا نغيّر الأعداد التحتية.',a:'2H₂ + O₂ ← 2H₂O بتغيير المعاملات فقط؛ تغيير الأعداد التحتية يغيّر المادة نفسها (H₂O₂ بدل H₂O).',m:['وزن المعادلة بالمعاملات الصحيحة','سبب عدم تغيير الأعداد التحتية']},
+{l:7,lv:'u',q:'اذكر أنواع الكربوهيدرات مع مثال لكل نوع.',a:'أحادية (جلوكوز)، ثنائية أو محدودة (سكروز)، عديدة (نشا).',m:['نوعان مع مثال','النوع الثالث مع مثال']},
+{l:7,lv:'u',q:'اذكر وظيفتين للبروتينات فى الجسم.',a:'بناء وإصلاح الأنسجة، وتكوين الإنزيمات والأجسام المضادة.',m:['الوظيفة الأولى صحيحة','الوظيفة الثانية صحيحة']},
+{l:7,lv:'a',q:'كيف تكشف عن وجود النشا فى عينة طعام؟ وماذا تلاحظ؟',a:'نضيف قطرات من محلول اليود فيتحول لونه إلى الأزرق القاتم.',m:['استخدام محلول اليود','الملاحظة: أزرق قاتم']},
+{l:7,lv:'a',q:'أعطت عينة لونًا بنفسجيًا مع بيوريت وبرتقاليًا مع بندكت بالتسخين. ماذا تستنتج عن محتواها؟',a:'تحتوى على بروتين (بيوريت بنفسجى) وعلى جلوكوز (بندكت برتقالى).',m:['استنتاج وجود البروتين','استنتاج وجود الجلوكوز']},
+{l:7,lv:'h',q:'يقول أحدهم: «الدهون كلها ضارة ويجب الامتناع عنها». ناقش هذه العبارة.',a:'العبارة غير دقيقة؛ فالدهون مصدر مركز للطاقة يحتاجه الجسم، والضرر فى الإفراط فى تناولها، فالمطلوب الاعتدال لا الامتناع التام.',m:['فائدة الدهون للجسم (طاقة)','الضرر عند الإفراط فقط والحكم بعدم دقة العبارة']},
+{l:7,lv:'h',q:'اقترح وجبة متوازنة لطالب وبرّر اختيارك بدلالة المجموعات الغذائية.',a:'مثلًا: خبز أو أرز (كربوهيدرات للطاقة)، بيض أو لحم أو فول (بروتين للبناء)، قليل من زيت (دهون)، وخضار وفاكهة؛ فتمد الجسم بالطاقة والبناء وتحافظ على صحته.',m:['وجبة تضم المجموعات الغذائية الأساسية','تبرير كل مجموعة بوظيفتها']}
+];
+const APP=[
+{l:4,q:'وُضعت ملعقة معدنية وأخرى خشبية فى كوب شاى ساخن، فسخن مقبض الملعقة المعدنية سريعًا. السبب أن المعدن:',o:['موصل جيد للحرارة','عازل للحرارة','يعكس الإشعاع الحرارى','ينقل الحرارة بالحمل'],w:'المعادن موصلات جيدة تنقل الحرارة بالتوصيل بينما الخشب عازل.'},
+{l:4,q:'أى الإجراءات التالية يُبقى المبنى أبرد فى يوم حار مشمس؟',o:['طلاء السقف باللون الأبيض','طلاء السقف باللون الأسود','تغطية السقف بمواد قاتمة اللون','تغطية السقف بالمعدن الأسود'],w:'اللون الأبيض يعكس معظم الإشعاع الحرارى.'},
+{l:5,q:'سكبت سلمى الخل على قطعة رخام فلاحظت فقاعات غاز. هذه الملاحظة دليل على:',o:['حدوث تفاعل كيميائى','حدوث تغير فيزيائى فقط','ذوبان الرخام','تغير حالة الخل'],w:'تصاعد الغاز من دلائل التفاعل الكيميائى.'},
+{l:5,q:'عند خلط محلولى نترات الفضة وكلوريد الصوديوم ظهرت عكارة بيضاء. هذه العكارة:',o:['راسب ناتج عن تفاعل كيميائى','ذوبان ملح','تبخر الماء','تغير فيزيائى'],w:'تكوّن الراسب دليل على حدوث تفاعل كيميائى.'},
+{l:6,q:'عدد ذرات الأكسجين على كل جانب من السهم فى المعادلة الموزونة 2H₂ + O₂ ← 2H₂O يساوى:',o:['2','1','4','3'],w:'يوجد O₂ (ذرتان) فى المتفاعلات و2H₂O (ذرتان) فى النواتج.'},
+{l:6,q:'تفاعلت مادتان كتلتاهما 10 جم و6 جم فى وعاء مغلق، فكانت كتلة النواتج:',o:['16 جم','4 جم','10 جم','60 جم'],w:'قانون بقاء الكتلة: كتلة النواتج = كتلة المتفاعلات = 10 + 6.'},
+{l:7,q:'أُضيفت قطرات من اليود إلى شريحة بطاطس فتحولت إلى لون أزرق قاتم. هذا يدل على وجود:',o:['النشا','البروتين','الدهون','الجلوكوز'],w:'اليود كاشف النشا ويعطى لونًا أزرق قاتمًا.'},
+{l:7,q:'أعطت عينة طعام لونًا بنفسجيًا مع بيوريت. أى الأطعمة التالية قد تكون هى؟',o:['بياض البيض','السكر','زيت الزيتون','النشا'],w:'بيوريت يكشف البروتين، وبياض البيض غنى بالبروتين.'}
+];
+const LESS=[4,5,6,7];
+const title=n=>{const l=lessonsMeta.find(x=>x.id==='lesson'+n);return l?l.title:'الدرس '+n;};
+let sel=new Set(LESS),X=null;
+function setup(){X=null;const r=$('exRoot');if(!r)return;
+ r.innerHTML='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان رسمى</h2><p>4 أسئلة × 6 درجات = 24 درجة. كل سؤال: جزء موضوعى (درجتان) وجزء مقالى (4 درجات). المستويات المعرفية: نحو 40% تطبيق و40% فهم و20% مستويات عليا. يُنشأ نموذج جديد عشوائيًا فى كل مرة.</p></div><div class="pl-card"><h3>اختر درسين أو أكثر</h3><div class="pl-chips">'+LESS.map(n=>'<button class="pl-chip'+(sel.has(n)?' on':'')+'" onclick="exTog('+n+')">'+(sel.has(n)?'✓ ':'')+n+'. '+title(n)+'</button>').join('')+'</div><div class="pl-fb">الأسئلة المقالية متاحة حاليًا للدروس 4 إلى 7 (الشهر الثانى).</div><button class="pl-go" '+(sel.size>1?'':'disabled')+' onclick="exGen()">إنشاء النموذج ▶</button></div>';}
+function pickObj(n,type,used){let p=[];
+ if(type==='a')APP.forEach(x=>{if(x.l===n)p.push({q:x.q,o:x.o,c:0,w:x.w});});
+ else[...(quizzes[n]||[]),...(weeklyQuizzes[n]||[])].forEach(x=>p.push({q:x.q,o:x.opts,c:x.correct}));
+ p=shuf(p.filter(x=>!used.has(x.q)));const x=p[0];used.add(x.q);const idx=shuf(x.o.map((_,i)=>i));
+ return {q:x.q,o:idx.map(i=>x.o[i]),a:idx.indexOf(x.c),w:x.w,lv:type==='a'?'a':'u'};}
+function gen(){const ls=[...sel].sort((a,b)=>a-b),plans=shuf([['u','a'],['u','h'],['a','h'],['u','a']]),uo=new Set(),ue=new Set();
+ const qs=[0,1,2,3].map(i=>{const n=ls[i%ls.length];
+  const obj=[pickObj(n,'u',uo),pickObj(n,'a',uo)];
+  const ess=plans[i].map(lv=>{let c=ESS.filter(e=>e.l===n&&e.lv===lv&&!ue.has(e));if(!c.length)c=ESS.filter(e=>e.l===n&&e.lv===lv);const e=shuf(c)[0];ue.add(e);return e;});
+  return {n,obj,ess};});
+ X={qs,ans:{},chk:{},txt:{},done:false};draw();}
+function score(){const L={u:[0,0],a:[0,0],h:[0,0]};let t=0;
+ X.qs.forEach((q,qi)=>{q.obj.forEach((o,k)=>{L[o.lv][1]+=1;if(X.ans[qi+'_'+k]===o.a){L[o.lv][0]+=1;t++;}});
+  q.ess.forEach((e,k)=>{L[e.lv][1]+=2;e.m.forEach((_,j)=>{if(X.chk[qi+'_'+k+'_'+j]){L[e.lv][0]++;t++;}});});});
+ return {t,L};}
+function draw(){const r=$('exRoot'),A='أبجد';let h='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان علوم</h2><p>الدرجة الكلية 24 · الزمن المقترح 45 دقيقة'+(X.done?' · اكتب «✓» أمام كل نقطة أحرزتها من مفتاح التصحيح':' · أجب ثم اضغط «تصحيح»')+'</p></div>';
+ X.qs.forEach((q,qi)=>{h+='<div class="pl-card"><h3>السؤال '+(qi+1)+' <span class="ex-lv">6 درجات · '+q.n+'. '+esc(title(q.n))+'</span></h3><b>أ) اختر الإجابة الصحيحة (درجتان)</b>';
+  q.obj.forEach((o,k)=>{const key=qi+'_'+k;h+='<div class="ex-it"><div>'+(k+1)+') '+o.q+'<span class="ex-lv">'+LVN[o.lv]+' · درجة</span></div>'+o.o.map((t,j)=>{let c='pl-opt';if(X.done){if(j===o.a)c+=' ok';else if(X.ans[key]===j)c+=' no';}else if(X.ans[key]===j)c+=' ok';return '<button class="'+c+'" '+(X.done?'disabled':'onclick="exAns(\''+key+'\','+j+')"')+'>'+A[j]+') '+t+'</button>';}).join('')+(X.done&&X.ans[key]!==o.a&&o.w?'<div class="pl-fb">'+o.w+'</div>':'')+'</div>';});
+  h+='<b style="display:block;margin-top:10px">ب) أجب عن الآتى (4 درجات)</b>';
+  q.ess.forEach((e,k)=>{h+='<div class="ex-it"><div>'+(k+1)+') '+esc(e.q)+'<span class="ex-lv">'+LVN[e.lv]+' · درجتان</span></div><textarea class="ex-ta" placeholder="اكتب إجابتك هنا (اختيارى)" '+(X.done?'readonly':'')+' oninput="exTxt(\''+qi+'_'+k+'\',this.value)">'+esc(X.txt[qi+'_'+k]||'')+'</textarea>'
+   +(X.done?'<div class="ex-key"><b>الإجابة النموذجية:</b> '+esc(e.a)+'<br>'+e.m.map((m,j)=>'<label><input type="checkbox" '+(X.chk[qi+'_'+k+'_'+j]?'checked':'')+' onchange="exMk(\''+qi+'_'+k+'_'+j+'\',this.checked)"> ✓ درجة: '+esc(m)+'</label>').join('')+'</div>':'')+'</div>';});
+  h+='</div>';});
+ if(!X.done)h+='<div class="pl-btns" style="margin-top:10px"><button class="pl-go" style="margin:0" onclick="exCheck()">تصحيح الامتحان ✔</button></div><div class="pl-btns"><button class="pl-btn alt" onclick="exPrint(0)">🖨️ طباعة الأسئلة</button><button class="pl-btn alt" onclick="exPrint(1)">🖨️ طباعة مع مفتاح الإجابة</button><button class="pl-btn alt" onclick="exSetup()">تغيير الدروس</button></div>';
+ else h+='<div class="ex-sc" id="exSc"></div><div class="pl-btns" style="margin-top:10px"><button class="pl-btn go" onclick="exSave()">💾 حفظ النتيجة فى التقرير</button><button class="pl-btn alt" onclick="exGen()">🔁 نموذج جديد</button><button class="pl-btn alt" onclick="exPrint(1)">🖨️ طباعة مع المفتاح</button></div>';
+ r.innerHTML=h;if(X.done)upd();}
+function upd(){const s=score(),el=$('exSc');if(!el)return;const p=k=>s.L[k][1]?Math.round(s.L[k][0]/s.L[k][1]*100):0;
+ el.innerHTML='الدرجة: '+s.t+' / 24 ('+Math.round(s.t/24*100)+'%)<br><span style="font-size:12px;font-weight:600">فهم '+s.L.u[0]+'/'+s.L.u[1]+' ('+p('u')+'%) · تطبيق '+s.L.a[0]+'/'+s.L.a[1]+' ('+p('a')+'%) · عليا '+s.L.h[0]+'/'+s.L.h[1]+' ('+p('h')+'%)</span>';}
+window.exSetup=setup;window.exTog=n=>{sel.has(n)?sel.delete(n):sel.add(n);setup();};
+window.exGen=()=>{if(sel.size<2)return;gen();window.scrollTo({top:0});};
+window.exAns=(k,j)=>{if(X.done)return;X.ans[k]=j;draw();};
+window.exTxt=(k,v)=>{X.txt[k]=v;};
+window.exMk=(k,v)=>{X.chk[k]=v;upd();};
+window.exCheck=()=>{X.done=true;draw();window.scrollTo({top:0});};
+window.exSave=()=>{const s=score(),h=J('ex-hist',[]);h.push({d:new Date().toISOString(),t:s.t,L:s.L,ls:[...sel]});S('ex-hist',h.slice(-20));alert('تم حفظ النتيجة. تظهر فى تقرير مستوى الطالب.');};
+window.exPrint=k=>{if(!X)return;const w=window.open('','_blank');if(!w){window.print();return;}const A='أبجد';
+ let h='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نموذج امتحان</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;line-height:2;color:#122A33}h1{font-size:20px}h3{margin:16px 0 4px}i{color:#1a7a4a}</style><h1>نموذج امتحان علوم — الدرجة الكلية 24 — الزمن 45 دقيقة'+(k?' (مفتاح الإجابة)':'')+'</h1><p>الاسم: ........................</p>';
+ X.qs.forEach((q,i)=>{h+='<h3>السؤال '+(i+1)+' (6 درجات)</h3><b>أ) اختر الإجابة الصحيحة (درجتان)</b><ol>'+q.obj.map(o=>'<li>'+o.q+'<br>'+o.o.map((t,j)=>'('+A[j]+') '+t).join(' &nbsp; ')+(k?'<br><i>الإجابة: ('+A[o.a]+') '+o.o[o.a]+'</i>':'')+'</li>').join('')+'</ol><b>ب) أجب عن الآتى (4 درجات)</b><ol>'+q.ess.map(e=>'<li>'+esc(e.q)+' (درجتان)'+(k?'<br><i>الإجابة النموذجية: '+esc(e.a)+'</i>':'<br><br><br><br>')+'</li>').join('')+'</ol>';});
+ w.document.write(h+'<script>setTimeout(function(){print()},300)<\/script>');w.document.close();};
+const _sv=window.showView;window.showView=function(id){_sv(id);if(id==='exam')setup();};
+window.EX={gen:()=>{sel=new Set(LESS);gen();return X;},score,ESS,X:()=>X};
 })();
 </script>
 </body>
