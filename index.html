@@ -6530,7 +6530,9 @@ const ESS=[
 {l:11,lv:'a',q:'علّل: لا يُعد النفط معدنًا.',a:'لأنه سائل عضوى الأصل وليس مادة صلبة بللورية.',m:['سائل عضوى','ليس صلبًا بللوريًا']},
 {l:11,lv:'a',q:'علّل: لا يُعد الأوبال معدنًا رغم بريقه وتركيبه الكيميائى.',a:'لأنه غير متبلر وليس له نظام بللورى.',m:['غير متبلر','ليس له نظام بللورى']},
 {l:11,lv:'h',q:'قارن بين التربة المنقولة والتربة المحلية، وبيّن أيهما تتوقع أن تكون أكثر خصوبة ولماذا.',a:'المحلية تكوّنت فى مكان الصخر الأصلى وتشبهه، والمنقولة نُقلت فاختلف تركيبها؛ والمنقولة (كدلتا النيل) غالبًا أخصب لما تحمله المياه من مواد.',m:['المقارنة بين النوعين','اختيار مبرر']},
-{l:11,lv:'h',q:'الوقود الحفرى والمعادن من الموارد غير المتجددة. اقترح طريقتين للمحافظة عليها.',a:'ترشيد الاستهلاك وإعادة التدوير واستخدام بدائل متجددة كالطاقة الشمسية.',m:['اقتراح أول مناسب','اقتراح ثانٍ مناسب']}
+{l:11,lv:'h',q:'الوقود الحفرى والمعادن من الموارد غير المتجددة. اقترح طريقتين للمحافظة عليها.',a:'ترشيد الاستهلاك وإعادة التدوير واستخدام بدائل متجددة كالطاقة الشمسية.',m:['اقتراح أول مناسب','اقتراح ثانٍ مناسب']},
+{l:8,lv:'a',q:'علّل: تبدو أوراق النبات خضراء اللون.',a:'لاحتوائها على الكلوروفيل الذى يمتص الضوء الأحمر والأزرق ويعكس الأخضر.',m:['احتواء الأوراق على الكلوروفيل','الكلوروفيل يمتص الأحمر والأزرق ويعكس الأخضر']},
+{l:9,lv:'a',q:'علّل: يتعب الإنسان سريعًا عند بذل مجهود كبير فى جو قليل الأكسجين.',a:'لأن نقص الأكسجين يعطل المرحلة الثانية من التنفس الخلوى فتقل الطاقة المنتجة.',m:['نقص الأكسجين يعطل المرحلة الثانية من التنفس','قلة الطاقة المنتجة وظهور التعب']}
 ];
 const APP=[
 {l:4,q:'وُضعت ملعقة معدنية وأخرى خشبية فى كوب شاى ساخن، فسخن مقبض الملعقة المعدنية سريعًا. السبب أن المعدن:',o:['موصل جيد للحرارة','عازل للحرارة','يعكس الإشعاع الحرارى','ينقل الحرارة بالحمل'],w:'المعادن موصلات جيدة تنقل الحرارة بالتوصيل بينما الخشب عازل.'},
@@ -6556,23 +6558,49 @@ const APP=[
 {l:11,q:'قطعة صلبة بللورية غير عضوية ذات تركيب كيميائى محدد وُجدت فى صخر. تُصنف:',o:['معدنًا','نفطًا','فحمًا','تربة'],w:'هذه خصائص المعدن.'},
 {l:11,q:'أرض زراعية قريبة من النهر تكوّنت تربتها من مواد نقلتها المياه من مكان بعيد. نوع التربة:',o:['منقولة','محلية متبقية','صخرية','رملية فقط'],w:'التربة التى تتكون من مواد نُقلت من أماكنها تسمى منقولة.'}
 ];
+const OBJH=[
+{l:1,q:'وُضعت مادة فى إناء أكبر فاحتفظت بحجمها وأخذت شكل الإناء. ماذا تستنتج عن قوى التجاذب بين جسيماتها؟',o:['متوسطة تسمح بانزلاق الجسيمات فوق بعضها','قوية جدًا تثبّت الجسيمات فى مواضعها','ضعيفة جدًا تباعد الجسيمات تمامًا','منعدمة'],w:'احتفاظ السائل بحجمه وتغيّر شكله يدل على تجاذب متوسط.'},
+{l:2,q:'يغلى الماء فى منطقة جبلية مرتفعة عند 90°C تقريبًا. أى الإجراءات يُنضج الطعام أسرع هناك؟',o:['استخدام قدر ضغط','زيادة شدة اللهب فقط','فتح غطاء القدر','إضافة كمية أكبر من الماء'],w:'قدر الضغط يرفع الضغط فترتفع درجة غليان الماء فينضج الطعام أسرع.'},
+{l:3,q:'سُخّن جسمان متساويان فى الكتلة بنفس كمية الطاقة، فارتفعت حرارة (أ) بمقدار 10°C وحرارة (ب) بمقدار 4°C. أى الجسمين حرارته النوعية أكبر؟',o:['(ب) لأنه يحتاج طاقة أكبر لرفع حرارته درجة واحدة','(أ) لأن حرارته ارتفعت أكثر','متساويتان','لا يمكن الحكم'],w:'الأكبر فى الحرارة النوعية أقل ارتفاعًا فى درجة الحرارة لنفس الطاقة.'},
+{l:4,q:'تُطلى خزانات الوقود المعرضة للشمس بطلاء لامع فضى. أى تفسير أنسب؟',o:['الطلاء اللامع يعكس الإشعاع الحرارى فيقل ما يكتسبه الخزان','الطلاء اللامع يزيد التوصيل','الطلاء اللامع يمتص الإشعاع','الطلاء اللامع يزيد الحمل'],w:'الأسطح اللامعة تعكس الإشعاع الحرارى.'},
+{l:5,q:'لاحظ طلاب: (أ) تحول الماء إلى بخار، (ب) تغير طعم ورائحة اللبن عند فساده، (ج) تحول الثلج إلى ماء. أى الملاحظات تدل على تفاعل كيميائى؟',o:['(ب) فقط','(أ) و(ج)','(أ) فقط','(ج) فقط'],w:'تغير الطعم والرائحة دليل على تكوّن مواد جديدة.'},
+{l:5,q:'عند تسخين مادة صلبة بيضاء تصاعد غاز وتغيرت خواص المادة الصلبة المتبقية. أى استنتاج أصح؟',o:['حدث تفاعل كيميائى وتكونت مواد جديدة','حدث تغير فيزيائى فقط','لم يحدث أى تغير','تبخرت المادة دون تغير فى تركيبها'],w:'تصاعد الغاز وتغير الخواص دليلان على تفاعل كيميائى.'},
+{l:6,q:'وُزن دورق مغلق به تفاعل، وعند فتحه خرج غاز فنقصت الكتلة المقاسة. أى استنتاج صحيح؟',o:['الكتلة نقصت لخروج الغاز ولا يخالف ذلك قانون بقاء الكتلة','قانون بقاء الكتلة خاطئ','المادة فنيت','الطاقة زادت'],w:'الغاز الخارج يحمل كتلة، فالقانون يتحقق فى وعاء مغلق.'},
+{l:6,q:'لوزن المعادلة H₂ + O₂ ← H₂O غيّر طالب الصيغة إلى H₂O₂. ماذا تتوقع؟',o:['تتغير المادة الناتجة إلى مادة أخرى','تصبح المعادلة أدق','لا يتغير شئ','يزيد عدد الذرات فقط'],w:'تغيير الأعداد التحتية يغيّر المادة نفسها، والصواب تغيير المعاملات.'},
+{l:7,q:'اتبع شخص نظامًا غذائيًا يخلو من البروتين لمدة طويلة. ما النتيجة المتوقعة؟',o:['ضعف بناء الأنسجة وتكوين الإنزيمات','زيادة تكوين الإنزيمات','لا تأثير','زيادة نشاط الأجسام المضادة'],w:'البروتين لازم لبناء الأنسجة وتكوين الإنزيمات والأجسام المضادة.'},
+{l:7,q:'أعطت عينة أولى لونًا أزرق قاتمًا مع اليود، وأعطت عينة ثانية لونًا أحمر مع سودان 4. أى استنتاج صحيح؟',o:['الأولى بها نشا والثانية بها دهون','الأولى بها دهون والثانية بها نشا','كلتاهما بها بروتين','كلتاهما بها سكر'],w:'اليود يكشف النشا وسودان 4 يكشف الدهون.'},
+{l:8,q:'وُضعت نبتتان متماثلتان إحداهما فى الضوء والأخرى فى الظلام مع توافر الماء وثانى أكسيد الكربون. أى استنتاج أصح بعد أسبوع؟',o:['الأولى كوّنت نشا أكثر لأن الضوء ضرورى للبناء الضوئى','الثانية كوّنت نشا أكثر','كلتاهما كوّنت نفس الكمية','الثانية أنتجت أكسجينًا أكثر'],w:'لا يحدث بناء ضوئى كافٍ بدون ضوء.'},
+{l:9,q:'قلّ نشاط الميتوكوندريا فى خلية. ما التأثير المتوقع؟',o:['انخفاض إنتاج ATP','زيادة إنتاج ATP','لا تأثير','زيادة البناء الضوئى'],w:'الميتوكوندريا مكان المرحلة الثانية التى تنتج معظم الطاقة.'},
+{l:10,q:'عُثر على أحافير لنفس الكائن فى قارتين يفصل بينهما محيط واسع. ما التفسير الأنسب؟',o:['القارتان كانتا متصلتين ثم تباعدتا','عبر الكائن المحيط سباحة','ظهرت الأحافير صدفة','لا علاقة بين القارات والأحافير'],w:'تشابه الأحافير دليل يدعم فرضية الانجراف القارى.'},
+{l:11,q:'قطعة صلبة بللورية غير عضوية ذات تركيب محدد، وأخرى سائلة عضوية. أيهما تُعد معدنًا؟',o:['الصلبة البللورية','السائلة العضوية','كلتاهما','لا واحدة منهما'],w:'المعدن مادة صلبة طبيعية غير عضوية ذات نظام بللورى.'}
+];
 const LESS=[1,2,3,4,5,6,7,8,9,10,11];
 const title=n=>{const l=lessonsMeta.find(x=>x.id==='lesson'+n);return l?l.title:'الدرس '+n;};
-let sel=new Set([4,5,6,7]),X=null;
+const UNIT={1:[1,2,3,4],2:[5,6,7],3:[8,9],4:[10,11]};
+const BP=[{ou:[1,1],ol:['u','u'],eu:[1,1,2,3],el:['u','u','a','a']},{ou:[2,4],ol:['u','a'],eu:[1,1,2,3],el:['u','u','a','h']},{ou:[1,1],ol:['u','u'],eu:[1,2,3,4],el:['a','a','a','a']},{ou:[2,2],ol:['u','h'],eu:[1,3,3,4],el:['a','a','h','h']}];
+const RANK={u:0,a:1,h:2};
+let mode='official',sel=new Set([4,5,6,7]),X=null;
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
 function setup(){X=null;const r=$('exRoot');if(!r)return;
- r.innerHTML='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان رسمى</h2><p>4 أسئلة × 6 درجات = 24 درجة. كل سؤال: جزء موضوعى (درجتان) وجزء مقالى (4 درجات). المستويات المعرفية: نحو 40% تطبيق و40% فهم و20% مستويات عليا. يُنشأ نموذج جديد عشوائيًا فى كل مرة.</p></div><div class="pl-card"><h3>اختر درسين أو أكثر</h3><div class="pl-btns" style="margin:0 0 4px"><button class="pl-btn alt" onclick="exAll(1)">تحديد الكل</button><button class="pl-btn alt" onclick="exAll(0)">مسح</button></div>'+[['الوحدة الأولى: المادة والطاقة',[1,2,3,4]],['الوحدة الثانية: التفاعلات الكيميائية',[5,6,7]],['الوحدة الثالثة: الطاقة فى الكائنات الحية',[8,9]],['الوحدة الرابعة: الچيولوچيا',[10,11]]].map(([t,ns])=>'<div class="pl-ul">'+t+'</div><div class="pl-chips">'+ns.map(n=>'<button class="pl-chip'+(sel.has(n)?' on':'')+'" onclick="exTog('+n+')">'+(sel.has(n)?'✓ ':'')+n+'. '+title(n)+'</button>').join('')+'</div>').join('')+'<div class="pl-fb">الأسئلة المقالية والتطبيقية متاحة لجميع دروس الفصل (11 درسًا).</div><button class="pl-go" '+(sel.size>1?'':'disabled')+' onclick="exGen()">إنشاء النموذج ▶</button></div>';}
-function pickObj(n,type,used){let p=[];
- if(type==='a')APP.forEach(x=>{if(x.l===n)p.push({q:x.q,o:x.o,c:0,w:x.w});});
- else[...(quizzes[n]||[]),...(weeklyQuizzes[n]||[])].forEach(x=>p.push({q:x.q,o:x.opts,c:x.correct}));
- p=shuf(p.filter(x=>!used.has(x.q)));const x=p[0];used.add(x.q);const idx=shuf(x.o.map((_,i)=>i));
- return {q:x.q,o:idx.map(i=>x.o[i]),a:idx.indexOf(x.c),w:x.w,lv:type==='a'?'a':'u'};}
-function gen(){const ls=[...sel].sort((a,b)=>a-b),plans=shuf([['u','a'],['u','h'],['a','h'],['u','a']]),uo=new Set(),ue=new Set();
- const qs=[0,1,2,3].map(i=>{const n=ls[i%ls.length];
-  const obj=[pickObj(n,'u',uo),pickObj(n,'a',uo)];
-  const ess=plans[i].map(lv=>{let c=ESS.filter(e=>e.l===n&&e.lv===lv&&!ue.has(e));if(!c.length)c=ESS.filter(e=>e.l===n&&e.lv===lv);const e=shuf(c)[0];ue.add(e);return e;});
-  return {n,obj,ess};});
+ let h='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان رسمى</h2><p>مطابق لمواصفة ورقة العلوم للصف الثانى الإعدادى (الفصل الدراسى الأول 2026/2027): 4 أسئلة إجبارية × 6 درجات = 24 درجة. فى كل سؤال فقرتان موضوعيتان وأربع فقرات مقالية قصيرة، ودرجة كل فقرة واحدة. توزيع المستويات: 10 فهم و10 تطبيق و4 عليا، وتوزيع الوحدات 40% و25% و20% و15%. الزمن ساعتان.</p></div><div class="pl-card"><h3>نوع النموذج</h3><div class="pl-chips"><button class="pl-chip'+(mode==='official'?' on':'')+'" onclick="exMode(\'official\')">'+(mode==='official'?'✓ ':'')+'نموذج كامل وفق المواصفة (كل الدروس)</button><button class="pl-chip'+(mode==='custom'?' on':'')+'" onclick="exMode(\'custom\')">'+(mode==='custom'?'✓ ':'')+'نموذج على دروس أختارها</button></div></div>';
+ if(mode==='custom'){h+='<div class="pl-card"><h3>اختر درسين أو أكثر</h3><div class="pl-btns" style="margin:0 0 4px"><button class="pl-btn alt" onclick="exAll(1)">تحديد الكل</button><button class="pl-btn alt" onclick="exAll(0)">مسح</button></div>'+[['الوحدة الأولى: المادة والطاقة',[1,2,3,4]],['الوحدة الثانية: التفاعلات الكيميائية',[5,6,7]],['الوحدة الثالثة: الطاقة فى الكائنات الحية',[8,9]],['الوحدة الرابعة: الچيولوچيا',[10,11]]].map(([t,ns])=>'<div class="pl-ul">'+t+'</div><div class="pl-chips">'+ns.map(n=>'<button class="pl-chip'+(sel.has(n)?' on':'')+'" onclick="exTog('+n+')">'+(sel.has(n)?'✓ ':'')+n+'. '+title(n)+'</button>').join('')+'</div>').join('')+'<div class="pl-fb">يحتفظ النموذج بتوزيع المواصفة (المستويات وبنية الأسئلة)، وتُوزَّع فقراته على الدروس المختارة. كلما زاد عدد الدروس قل تكرار الأسئلة.</div></div>';}
+ h+='<button class="pl-go" '+(mode==='official'||sel.size>1?'':'disabled')+' onclick="exGen()">إنشاء النموذج ▶</button>';
+ r.innerHTML=h;}
+function lessonFor(u){const all=UNIT[u];if(mode==='official')return shuf(all)[0];const s=[...sel],inU=s.filter(n=>all.includes(n));return shuf(inU.length?inU:s)[0];}
+const allowed=()=>mode==='official'?LESS:[...sel];
+function objPool(lv,ns){const o=[];ns.forEach(n=>{if(lv==='a')APP.filter(x=>x.l===n).forEach(x=>o.push({n,q:x.q,o:x.o,c:0,w:x.w}));else if(lv==='h')OBJH.filter(x=>x.l===n).forEach(x=>o.push({n,q:x.q,o:x.o,c:0,w:x.w}));else[...(quizzes[n]||[]),...(weeklyQuizzes[n]||[])].forEach(x=>o.push({n,q:x.q,o:x.opts,c:x.correct}));});return o;}
+function pickObj(n,lv,used,u){const A=allowed(),UA=UNIT[u].filter(x=>A.includes(x));
+ const t=[objPool(lv,[n]).filter(x=>!used.has(x.q)),objPool(lv,UA).filter(x=>!used.has(x.q)),objPool(lv,A).filter(x=>!used.has(x.q)),objPool(lv,[n]),objPool(lv,A)];
+ const x=shuf(t.find(a=>a.length))[0];used.add(x.q);const idx=shuf(x.o.map((_,i)=>i));
+ return {n:x.n,q:x.q,o:idx.map(i=>x.o[i]),a:idx.indexOf(x.c),w:x.w,lv};}
+function pickEss(n,lv,used,u){const A=allowed(),UA=UNIT[u].filter(x=>A.includes(x));const f=(ns,nu)=>ESS.filter(e=>ns.includes(e.l)&&e.lv===lv&&(!nu||!used.has(e)));
+ const e=shuf([f([n],1),f(UA,1),f(A,1),f([n],0),f(A,0)].find(a=>a.length))[0];used.add(e);return e;}
+function gen(){const uo=new Set(),ue=new Set();
+ const qs=BP.map(b=>{const ou=shuf(b.ou),ol=shuf(b.ol),eu=shuf(b.eu),el=shuf(b.el);
+  const obj=ou.map((u,k)=>pickObj(lessonFor(u),ol[k],uo,u)).sort((x,y)=>RANK[x.lv]-RANK[y.lv]);
+  const ess=eu.map((u,k)=>pickEss(lessonFor(u),el[k],ue,u)).sort((x,y)=>RANK[x.lv]-RANK[y.lv]);
+  return {obj,ess};});
  X={qs,ans:{},chk:{},txt:{},done:false};draw();}
-
 const STOP=new Set('مع من في على الي ان او ثم هو هي هذا هذه التي الذي ما لا لان عند عن كل ذكر تعريف تفسير التفسير اختيار صحيح صحيحه صحيحان مناسب مثال نوعان نوع النوع دليل دليلان اول الاول ثان الثاني الثالث بدقه وصف الحكم توقع تصميم سليم المعادله الصحيحه الاخري الاخرين الاولي الثانيه ثانيه اقتراح'.split(' '));
 const nrm=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9₂₃]+/g,' ').trim().split(/\s+/).filter(Boolean);
 const stem=w=>{w=w.replace(/^(وال|بال|لل|ال)/,'').replace(/^[وبلكف](?=.{3,})/,'').replace(/^[اوي ت](?=.{3,})/,'').replace(/(ات|ون|ين|ها|ان|ه|ي|ا)$/,'');return w.slice(0,3);};
@@ -6588,33 +6616,33 @@ function bdg(key){const r=X.sg&&X.sg[key];if(!r||r.s==='u'||r.s==='e')return r&&
  return r.s==='y'?' <small style="color:#1a7a4a;font-weight:800">🤖 مقترح: محققة</small>':r.s==='p'?' <small style="color:#B87400;font-weight:800">🤖 جزئية — تحقق منها</small>':' <small style="color:#B33">🤖 لم أجد: '+esc(r.miss.slice(0,3).join('، '))+'</small>';}
 function score(){const L={u:[0,0],a:[0,0],h:[0,0]};let t=0;
  X.qs.forEach((q,qi)=>{q.obj.forEach((o,k)=>{L[o.lv][1]+=1;if(X.ans[qi+'_'+k]===o.a){L[o.lv][0]+=1;t++;}});
-  q.ess.forEach((e,k)=>{L[e.lv][1]+=2;e.m.forEach((_,j)=>{if(X.chk[qi+'_'+k+'_'+j]){L[e.lv][0]++;t++;}});});});
+  q.ess.forEach((e,k)=>{L[e.lv][1]+=1;let c=0;e.m.forEach((_,j)=>{if(X.chk[qi+'_'+k+'_'+j])c++;});const p=c/e.m.length;L[e.lv][0]+=p;t+=p;});});
  return {t,L};}
-function draw(){const r=$('exRoot'),A='أبجد';let h='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان علوم</h2><p>الدرجة الكلية 24 · الزمن المقترح 45 دقيقة'+(X.done?' · التصحيح المبدئى للمقالى اقتراح آلى بمطابقة المفاهيم، فراجعه وعدّل العلامات بنفسك':' · أجب ثم اضغط «تصحيح»')+'</p></div>';
- X.qs.forEach((q,qi)=>{h+='<div class="pl-card"><h3>السؤال '+(qi+1)+' <span class="ex-lv">6 درجات · '+q.n+'. '+esc(title(q.n))+'</span></h3><b>أ) اختر الإجابة الصحيحة (درجتان)</b>';
-  q.obj.forEach((o,k)=>{const key=qi+'_'+k;h+='<div class="ex-it"><div>'+(k+1)+') '+o.q+'<span class="ex-lv">'+LVN[o.lv]+' · درجة</span></div>'+o.o.map((t,j)=>{let c='pl-opt';if(X.done){if(j===o.a)c+=' ok';else if(X.ans[key]===j)c+=' no';}else if(X.ans[key]===j)c+=' ok';return '<button class="'+c+'" '+(X.done?'disabled':'onclick="exAns(\''+key+'\','+j+')"')+'>'+A[j]+') '+t+'</button>';}).join('')+(X.done&&X.ans[key]!==o.a&&o.w?'<div class="pl-fb">'+o.w+'</div>':'')+'</div>';});
-  h+='<b style="display:block;margin-top:10px">ب) أجب عن الآتى (4 درجات)</b>';
-  q.ess.forEach((e,k)=>{h+='<div class="ex-it"><div>'+(k+1)+') '+esc(e.q)+'<span class="ex-lv">'+LVN[e.lv]+' · درجتان</span></div><textarea class="ex-ta" placeholder="اكتب إجابتك هنا (اختيارى)" '+(X.done?'readonly':'')+' oninput="exTxt(\''+qi+'_'+k+'\',this.value)">'+esc(X.txt[qi+'_'+k]||'')+'</textarea>'
-   +(X.done?'<div class="ex-key"><b>الإجابة النموذجية:</b> '+esc(e.a)+'<br>'+e.m.map((m,j)=>'<label><input type="checkbox" '+(X.chk[qi+'_'+k+'_'+j]?'checked':'')+' onchange="exMk(\''+qi+'_'+k+'_'+j+'\',this.checked)"> ✓ درجة: '+esc(m)+bdg(qi+'_'+k+'_'+j)+'</label>').join('')+'</div>':'')+'</div>';});
+function draw(){const r=$('exRoot'),A='أبجد';let h='<div class="pl-head" style="background:linear-gradient(135deg,#0A3D53,#7B4FA0)"><h2>📝 نموذج امتحان علوم</h2><p>الدرجة الكلية 24 · الزمن ساعتان'+(X.done?' · التصحيح المبدئى للمقالى اقتراح آلى بمطابقة المفاهيم، فراجعه وعدّل العلامات بنفسك':' · أجب ثم اضغط «تصحيح»')+'</p></div>';
+ X.qs.forEach((q,qi)=>{h+='<div class="pl-card"><h3>السؤال '+(qi+1)+' <span class="ex-lv">6 درجات</span></h3><b>أ) اختر الإجابة الصحيحة (درجتان: درجة لكل فقرة)</b>';
+  q.obj.forEach((o,k)=>{const key=qi+'_'+k;h+='<div class="ex-it"><div>'+(k+1)+') '+o.q+'<span class="ex-lv">'+LVN[o.lv]+' · الدرس '+o.n+'</span></div>'+o.o.map((t,j)=>{let c='pl-opt';if(X.done){if(j===o.a)c+=' ok';else if(X.ans[key]===j)c+=' no';}else if(X.ans[key]===j)c+=' ok';return '<button class="'+c+'" '+(X.done?'disabled':'onclick="exAns(\''+key+'\','+j+')"')+'>'+A[j]+') '+t+'</button>';}).join('')+(X.done&&X.ans[key]!==o.a&&o.w?'<div class="pl-fb">'+o.w+'</div>':'')+'</div>';});
+  h+='<b style="display:block;margin-top:10px">ب) أجب عن الآتى (4 درجات: درجة لكل فقرة)</b>';
+  q.ess.forEach((e,k)=>{h+='<div class="ex-it"><div>'+(k+1)+') '+esc(e.q)+'<span class="ex-lv">'+LVN[e.lv]+' · الدرس '+e.l+'</span></div><textarea class="ex-ta" placeholder="اكتب إجابتك هنا (اختيارى)" '+(X.done?'readonly':'')+' oninput="exTxt(\''+qi+'_'+k+'\',this.value)">'+esc(X.txt[qi+'_'+k]||'')+'</textarea>'
+   +(X.done?'<div class="ex-key"><b>الإجابة النموذجية:</b> '+esc(e.a)+'<br>'+e.m.map((m,j)=>'<label><input type="checkbox" '+(X.chk[qi+'_'+k+'_'+j]?'checked':'')+' onchange="exMk(\''+qi+'_'+k+'_'+j+'\',this.checked)"> ✓ نصف درجة: '+esc(m)+bdg(qi+'_'+k+'_'+j)+'</label>').join('')+'</div>':'')+'</div>';});
   h+='</div>';});
- if(!X.done)h+='<div class="pl-btns" style="margin-top:10px"><button class="pl-go" style="margin:0" onclick="exCheck()">تصحيح الامتحان ✔</button></div><div class="pl-btns"><button class="pl-btn alt" onclick="exPrint(0)">🖨️ طباعة الأسئلة</button><button class="pl-btn alt" onclick="exPrint(1)">🖨️ طباعة مع مفتاح الإجابة</button><button class="pl-btn alt" onclick="exSetup()">تغيير الدروس</button></div>';
+ if(!X.done)h+='<div class="pl-btns" style="margin-top:10px"><button class="pl-go" style="margin:0" onclick="exCheck()">تصحيح الامتحان ✔</button></div><div class="pl-btns"><button class="pl-btn alt" onclick="exPrint(0)">🖨️ طباعة الأسئلة</button><button class="pl-btn alt" onclick="exPrint(1)">🖨️ طباعة مع مفتاح الإجابة</button><button class="pl-btn alt" onclick="exSetup()">تغيير النموذج</button></div>';
  else h+='<div class="ex-sc" id="exSc"></div><div class="pl-btns" style="margin-top:10px"><button class="pl-btn go" onclick="exSave()">💾 حفظ النتيجة فى التقرير</button><button class="pl-btn alt" onclick="exGen()">🔁 نموذج جديد</button><button class="pl-btn alt" onclick="exPrint(1)">🖨️ طباعة مع المفتاح</button></div>';
  r.innerHTML=h;if(X.done)upd();}
 function upd(){const s=score(),el=$('exSc');if(!el)return;const p=k=>s.L[k][1]?Math.round(s.L[k][0]/s.L[k][1]*100):0;
- el.innerHTML='الدرجة: '+s.t+' / 24 ('+Math.round(s.t/24*100)+'%)<br><span style="font-size:12px;font-weight:600">فهم '+s.L.u[0]+'/'+s.L.u[1]+' ('+p('u')+'%) · تطبيق '+s.L.a[0]+'/'+s.L.a[1]+' ('+p('a')+'%) · عليا '+s.L.h[0]+'/'+s.L.h[1]+' ('+p('h')+'%)</span>';}
+ el.innerHTML='الدرجة: '+fmt(s.t)+' / 24 ('+Math.round(s.t/24*100)+'%)<br><span style="font-size:12px;font-weight:600">فهم '+fmt(s.L.u[0])+'/'+s.L.u[1]+' ('+p('u')+'%) · تطبيق '+fmt(s.L.a[0])+'/'+s.L.a[1]+' ('+p('a')+'%) · عليا '+fmt(s.L.h[0])+'/'+s.L.h[1]+' ('+p('h')+'%)</span>';}
 window.exSetup=setup;window.exAll=f=>{sel=new Set(f?LESS:[]);setup();};window.exTog=n=>{sel.has(n)?sel.delete(n):sel.add(n);setup();};
-window.exGen=()=>{if(sel.size<2)return;gen();window.scrollTo({top:0});};
+window.exGen=()=>{if(mode==='custom'&&sel.size<2)return;gen();window.scrollTo({top:0});};window.exMode=m=>{mode=m;setup();};
 window.exAns=(k,j)=>{if(X.done)return;X.ans[k]=j;draw();};
 window.exTxt=(k,v)=>{X.txt[k]=v;};
 window.exMk=(k,v)=>{X.chk[k]=v;upd();};
 window.exCheck=()=>{X.done=true;X.sg={};X.qs.forEach((q,qi)=>q.ess.forEach((e,k)=>e.m.forEach((m,j)=>{const key=qi+'_'+k+'_'+j,r=judge(X.txt[qi+'_'+k],m,e.a);X.sg[key]=r;if(r.s==='y')X.chk[key]=true;})));draw();window.scrollTo({top:0});};
 window.exSave=()=>{const s=score(),h=J('ex-hist',[]);h.push({d:new Date().toISOString(),t:s.t,L:s.L,ls:[...sel]});S('ex-hist',h.slice(-20));alert('تم حفظ النتيجة. تظهر فى تقرير مستوى الطالب.');};
 window.exPrint=k=>{if(!X)return;const w=window.open('','_blank');if(!w){window.print();return;}const A='أبجد';
- let h='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نموذج امتحان</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;line-height:2;color:#122A33}h1{font-size:20px}h3{margin:16px 0 4px}i{color:#1a7a4a}</style><h1>نموذج امتحان علوم — الدرجة الكلية 24 — الزمن 45 دقيقة'+(k?' (مفتاح الإجابة)':'')+'</h1><p>الاسم: ........................</p>';
- X.qs.forEach((q,i)=>{h+='<h3>السؤال '+(i+1)+' (6 درجات)</h3><b>أ) اختر الإجابة الصحيحة (درجتان)</b><ol>'+q.obj.map(o=>'<li>'+o.q+'<br>'+o.o.map((t,j)=>'('+A[j]+') '+t).join(' &nbsp; ')+(k?'<br><i>الإجابة: ('+A[o.a]+') '+o.o[o.a]+'</i>':'')+'</li>').join('')+'</ol><b>ب) أجب عن الآتى (4 درجات)</b><ol>'+q.ess.map(e=>'<li>'+esc(e.q)+' (درجتان)'+(k?'<br><i>الإجابة النموذجية: '+esc(e.a)+'</i>':'<br><br><br><br>')+'</li>').join('')+'</ol>';});
+ let h='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نموذج امتحان</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;line-height:2;color:#122A33}h1{font-size:20px}h3{margin:16px 0 4px}i{color:#1a7a4a}</style><h1>نموذج امتحان علوم — الصف الثانى الإعدادى — الدرجة الكلية 24 — الزمن ساعتان'+(k?' (مفتاح الإجابة)':'')+'</h1><p>الاسم: ........................</p>';
+ X.qs.forEach((q,i)=>{h+='<h3>السؤال '+(i+1)+' (6 درجات)</h3><b>أ) اختر الإجابة الصحيحة (درجتان)</b><ol>'+q.obj.map(o=>'<li>'+o.q+'<br>'+o.o.map((t,j)=>'('+A[j]+') '+t).join(' &nbsp; ')+(k?'<br><i>الإجابة: ('+A[o.a]+') '+o.o[o.a]+'</i>':'')+'</li>').join('')+'</ol><b>ب) أجب عن الآتى (4 درجات)</b><ol>'+q.ess.map(e=>'<li>'+esc(e.q)+' (درجة)'+(k?'<br><i>الإجابة النموذجية: '+esc(e.a)+'</i>':'<br><br><br>')+'</li>').join('')+'</ol>';});
  w.document.write(h+'<script>setTimeout(function(){print()},300)<\/script>');w.document.close();};
 const _sv=window.showView;window.showView=function(id){_sv(id);if(id==='exam')setup();};
-window.EX={gen:()=>{sel=new Set(LESS);gen();return X;},score,judge,ESS,X:()=>X};
+window.EX={gen:()=>{mode='official';gen();return X;},genCustom:a=>{mode='custom';sel=new Set(a);gen();return X;},score,judge,ESS,OBJH,APP,BP,X:()=>X};
 })();
 </script>
 <style>.tl-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:10px!important}.tl-t{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:right}.tl-t span{font-size:22px}.tl-t b{font-size:13.5px;color:var(--deep)}.tl-t small{font-size:11.5px;color:var(--ink-soft)}.tl-t:active{transform:scale(.98)}</style>
